@@ -1,0 +1,11 @@
+{
+  "name": "cn-sidebar-titles",
+  "displayName": "侧边栏中文标题守护",
+  "description": "自动守护 Antigravity 左侧边栏对话标题：每轮结束时静默检测当前对话标题，若后台自动生成为纯英文则自动提取中文核心主题并更新为简体中文标题，并支持一键批量汉化历史英文标题。",
+  "version": "1.0.0",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "把左侧边栏所有英文对话标题批量转为中文",
+    "说明侧边栏标题守护的工作原理"
+  ]
+}

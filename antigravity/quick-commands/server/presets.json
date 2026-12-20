@@ -1,0 +1,122 @@
+[
+  {
+    "id": "write:notes",
+    "group": "write",
+    "sub": "常用工具",
+    "title": "会议纪要",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "会议纪要"
+    ],
+    "description": "把记录整理为决议、待办事项和未决问题。未指定的负责人和期限请写待定。",
+    "template": "把记录整理为决议、待办事项和未决问题。未指定的负责人和期限请写待定。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "write:summary",
+    "group": "write",
+    "sub": "常用工具",
+    "title": "文档摘要",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "文档摘要"
+    ],
+    "description": "用三句话概括材料，列出支撑结论的原文和位置。",
+    "template": "用三句话概括材料，列出支撑结论的原文和位置。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "write:proof",
+    "group": "write",
+    "sub": "常用工具",
+    "title": "中文校对",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "中文校对"
+    ],
+    "description": "逐条列出原文、建议改法和理由，保留专业用语及原意。",
+    "template": "逐条列出原文、建议改法和理由，保留专业用语及原意。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "workflow:compare",
+    "group": "workflow",
+    "sub": "常用工具",
+    "title": "版本对比",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "版本对比"
+    ],
+    "description": "对照两份文本，按新增、删除、调整归类，并标出可能改变含义的地方。",
+    "template": "对照两份文本，按新增、删除、调整归类，并标出可能改变含义的地方。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "workflow:plan",
+    "group": "workflow",
+    "sub": "常用工具",
+    "title": "任务规划",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "任务规划"
+    ],
+    "description": "按依赖顺序拆解任务，为每步写出交付物和验收办法。",
+    "template": "按依赖顺序拆解任务，为每步写出交付物和验收办法。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "workflow:privacy",
+    "group": "workflow",
+    "sub": "常用工具",
+    "title": "公开前检查",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "公开前检查"
+    ],
+    "description": "检查材料是否含个人信息、访问凭据或内部链接。只指出位置和类型，不重复敏感内容。",
+    "template": "检查材料是否含个人信息、访问凭据或内部链接。只指出位置和类型，不重复敏感内容。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "contract:terms",
+    "group": "contract",
+    "sub": "常用工具",
+    "title": "条款核对",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "条款核对"
+    ],
+    "description": "核对合同中的履行时间、金额、交付条件和违约责任，列出需要确认的事项。",
+    "template": "核对合同中的履行时间、金额、交付条件和违约责任，列出需要确认的事项。\n{{材料或任务|}}",
+    "needs_input": true
+  },
+  {
+    "id": "search:sources",
+    "group": "search",
+    "sub": "常用工具",
+    "title": "来源核对",
+    "icon": "📝",
+    "badge": "通用",
+    "slash": "",
+    "tags": [
+      "来源核对"
+    ],
+    "description": "仅对照所给来源，区分可验证事实、推断和证据缺口。不要联网。",
+    "template": "仅对照所给来源，区分可验证事实、推断和证据缺口。不要联网。\n{{材料或任务|}}",
+    "needs_input": true
+  }
+]
