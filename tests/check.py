@@ -41,3 +41,5 @@ if i.AG == 'quick-commands':
 else:
     assert all(t.count('data-ml-site="https://') == 6 for t in html)
 print('LexForge checks OK')
+
+assert all('lexExtract' in t for t in html)

@@ -21,3 +21,8 @@ Find and customize Chinese prompts in Codex or Antigravity. Both hosts share loc
 Windows preview. Install uv and PowerShell 7. For Codex, install a CLI with plugin support. Run `uv python install 3.12`, then `./install.ps1 Codex` or `./install.ps1 Antigravity` from the repository root. Restart the host. Use ./install.ps1 Titles for the optional title hook.
 
 Run `./uninstall.ps1` with the same target to disable and archive the installation. Local user data is retained. Never share configuration files or backups. See [README](README.md) for dependency credits. MIT applies to original code.
+
+
+The local citation worksheet groups common Chinese article references and case numbers by line. Verification is manual. Closing clears the worksheet.
+
+![New feature](docs/feature.png)

@@ -1081,7 +1081,17 @@
 .brand-logo svg,.brand-icon svg{width:100%;height:100%}
 @media(max-width:500px){.ml-bar{padding:10px 12px}.ml-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-links button{font-size:12px;padding:5px}.brand-title{font-size:14px!important}}
 </style>
-</head>
+<style>
+dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:auto}
+.lex-cite article{margin:10px 0;border:1px solid #d2dfea;border-radius:10px;padding:12px;display:grid;grid-template-columns:105px 1fr 145px;gap:8px;align-items:center}
+.lex-cite article b,.lex-cite article p{grid-column:1/-1;margin:0;overflow-wrap:anywhere}
+.lex-cite article p{font-size:12px;color:#46617d}
+.lex-cite textarea,.lex-cite input,.lex-cite select{color:#12304c;background:#f4f8fb;border:1px solid #bdcddd;min-width:0;width:100%;border-radius:6px;padding:7px;font:inherit;box-sizing:border-box;color-scheme:light}
+.lex-cite textarea{margin-top:8px;height:86px;resize:vertical}
+.lex-cite [role=status]{color:#805011;margin-top:12px}
+.lex-cite [hidden]{display:none!important}
+@media(max-width:560px){.lex-cite article{grid-template-columns:1fr}.lex-cite>div{flex-wrap:wrap}}
+</style></head>
 <body>
 <div class="shell">
   <header class="header">
@@ -1118,7 +1128,7 @@
   </header>
 
   <main class="main">
-<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="mlErase" type="button">清空最近使用</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
+<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="lexCite" type="button">引文清单</button><button id="mlErase" type="button">清空最近使用</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
     <div class="container">
       <div class="tip-banner hidden" id="globalHintBanner">
         <div>
@@ -1328,6 +1338,85 @@ function mlCheck(text, target, note, scan=true) {
 }
 
 
+// Local pattern recognition only. No network requests or persistent storage.
+function lexExtract(input){
+  const index=new Map();
+  const statute=/《([^《》\r\n]{1,90})》[ \t]*(第[零〇一二三四五六七八九十百千万两0-9 \t]{1,18}条(?:之[零〇一二三四五六七八九十百千万两0-9]+)?(?:[ \t]*第[零〇一二三四五六七八九十百千万两0-9]+款)?(?:[ \t]*第?\([零〇一二三四五六七八九十百千万两0-9]+\)项)?)/gu;
+  const docket=/\((?:19|20)[0-9]{2}\)[ \t]*[\u4e00-\u9fff][\u4e00-\u9fff0-9 \t]{0,12}(?:民|刑|行|知|赔|执|破|清|司|商|非诉|认|财保|诉前)[\u4e00-\u9fff]{0,5}[ \t]*[0-9]{1,10}号/gu;
+  for(const [number,line] of input.normalize('NFKC').split(/\r\n?|\n/).entries()){
+    const matches=[];
+    for(const hit of line.matchAll(statute)){
+      matches.push([hit.index,'条文','《'+hit[1].trim()+'》'+hit[2]]);
+      const rest=line.slice(hit.index+hit[0].length);
+      const more=/^[、, \t]+(第[零〇一二三四五六七八九十百千万两0-9]{1,15}条(?:之[零〇一二三四五六七八九十百千万两0-9]+)?(?:第[零〇一二三四五六七八九十百千万两0-9]+款)?)/u;
+      let tail=rest, pos=hit.index+hit[0].length, m;
+      while((m=more.exec(tail))){matches.push([pos,'条文','《'+hit[1].trim()+'》'+m[1]]);pos+=m[0].length;tail=tail.slice(m[0].length)}
+    }
+    for(const hit of line.matchAll(docket))matches.push([hit.index,'案号',hit[0]]);
+    for(const [,kind,label] of matches.sort((a,b)=>a[0]-b[0])){
+      const key=label.replace(/[ \t]/g,'');
+      if(!index.has(key))index.set(key,{kind,key,lines:new Set(),count:0});
+      const row=index.get(key);row.lines.add(number+1);row.count++;
+    }
+  }
+  return [...index.values()].map(x=>({...x,lines:[...x.lines]}));
+}
+function lexOpenCites(){
+  const dlg=document.createElement('dialog');
+  dlg.className='ml-dialog lex-cite';
+  dlg.innerHTML='<h3>引文核对清单</h3><p>本地识别《名称》第几条和常见案号。只按格式提取，不验证真伪或效力。关闭即清空。</p><textarea aria-label="脱敏引文" maxlength="50000" placeholder="粘贴脱敏文本，每条引文可单独占一行"></textarea><div><button data-sample>填入虚构示例</button><button class="ml-ok" data-scan>提取引文</button></div><p role="status"></p><section></section><textarea aria-label="清单文本" readonly hidden></textarea><div><button data-close>关闭</button><button data-export hidden>生成可复制清单</button></div>';
+  const input=dlg.querySelector('textarea'), out=dlg.querySelector('[readonly]'), list=dlg.querySelector('section'), status=dlg.querySelector('[role=status]'), exp=dlg.querySelector('[data-export]');
+  let rows=[];
+  function clear(){list.replaceChildren();rows=[];out.value='';out.hidden=true;exp.hidden=true;status.textContent=''}
+  input.oninput=clear;
+  dlg.querySelector('[data-sample]').onclick=()=>{
+    if(input.value.trim()) {status.textContent='请先清空输入框，再载入示例。';return}
+    input.value='《示例交易规则》第十二条、第十五条\n（2025）示01民初123号\n另见《示例交易规则》第十二条。';
+    scan();
+  };
+  function scan(){
+    clear();
+    rows=lexExtract(input.value);
+    if(!rows.length){status.textContent='未识别到符合格式的引文。请检查书名号、条号和案号，简称及跨行引用需人工补查。';return}
+    if(rows.length>100){status.textContent='超过 100 项，请分批处理。';rows=[];return}
+    status.textContent=rows.reduce((n,r)=>n+r.count,0)+' 处引用，合并为 '+rows.length+' 项。请逐项查原文。';
+    for(const r of rows){
+      const card=document.createElement('article');
+      const heading=document.createElement('b');heading.textContent=r.key;
+      const meta=document.createElement('p');meta.textContent=r.kind+' · 第 '+r.lines.join('、')+' 行 · '+r.count+' 次';
+      const select=document.createElement('select');select.setAttribute('aria-label',r.key+' 核对结果');
+      for(const s of ['待核对','原文相符','引用有误','未找到原文'])select.add(new Option(s,s));
+      const source=document.createElement('input');
+      source.placeholder=r.kind==='案号'?'案源、裁判日期与原文位置':'来源、施行版本及适用时点';
+      source.setAttribute('aria-label',source.placeholder);source.maxLength=300;
+      const date=document.createElement('input');date.type='date';date.setAttribute('aria-label','核查日期');
+      card.append(heading,meta,select,source,date);list.append(card);
+      r.fields={select,source,date};
+    }
+    exp.hidden=false;
+  }
+  list.oninput=()=>{out.hidden=true;out.value=''};
+  dlg.querySelector('[data-scan]').onclick=()=>{if(!rows.length)scan()};
+  exp.onclick=()=>{
+    const lines=['引文核对清单（人工记录）'];
+    for(const r of rows){
+      const {select,source,date}=r.fields;
+      if(select.selectedIndex&&(!source.value.trim()||!date.value)){
+        status.textContent='变更核对结果后，请填写核查来源和日期。';
+        (source.value.trim()?date:source).focus();return;
+      }
+      lines.push([r.kind,r.key,'第 '+r.lines.join('、')+' 行',r.count+' 次',select.value,source.value.trim()||'待补来源',date.value||'待补日期'].join(' ｜ '));
+    }
+    out.value=lines.join('\n');out.hidden=false;out.focus();out.select();
+    status.textContent='仅包含引文与人工记录。复制前请检查案号及来源信息。';
+  };
+  dlg.querySelector('[data-close]').onclick=()=>dlg.close();
+  dlg.onclose=()=>{input.value='';clear();dlg.remove()};
+  document.body.append(dlg);dlg.showModal();
+}
+document.getElementById('lexCite').onclick=lexOpenCites;
+
+
 function mlShare(text,copy=false) {
   return mlCheck(text,copy?'复制至系统剪贴板':'提交至宿主应用',
     copy?'剪贴板可能与其他设备同步。':'下方是完整文本。宿主可能把文本发送给模型。费用和附件由宿主管理，插件无法检查附件。');
@@ -1354,7 +1443,7 @@ function mlFields() {
     el.setAttribute('aria-label',field.name);
     if(options)options.forEach(v=>el.add(new Option(v,v)));
     else {el.rows=4;el.placeholder='仅填脱敏摘要，也可以在宿主中另附材料';}
-    el.value=field.defVal;
+    el.value=field.defVal;el.onchange=syncRunPreview;
     input.replaceWith(el);
   });
 }
@@ -1463,7 +1552,7 @@ function applyTheme(ctx) {
   if (ctx.styles?.css?.fonts) applyHostFonts(ctx.styles.css.fonts);
 }
 
-const app = new App({ name: "LexForge 法律工作台", version: "0.2.1" }, {});
+const app = new App({ name: "LexForge 法律工作台", version: "0.3.0" }, {});
 
 async function callTool(name, args = {}) {
   const res = await app.callServerTool({ name, arguments: args });
@@ -2036,6 +2125,8 @@ function syncRunPreview() {
   });
   let rendered = renderTemplate(state.runTarget.template, vals);
   if(state.runTarget.id==='ml:contract:1'){
+    const focus={'买卖合同':'质量标准、交付验收、风险转移及付款条件','服务合同':'范围边界、成果验收、人员变动与费用结算','租赁合同':'权属、用途、维修、转租及返还','技术合同':'成果归属、背景技术、保密与交付标准','其他':'先厘清合同性质、核心义务与退出机制'};
+    rendered+='\n逐条定位原文，识别风险，再核查适用依据。重点核对'+(focus[vals['合同类型']]||focus['其他'])+'。高风险事项单列人工复核，写明缺失材料和待决问题。';
     const parts=[...document.querySelectorAll('.ml-output:checked')].map(el=>el.value);
     rendered+='\n本次输出栏目（优先按此清单）为 '+(parts.join('、')||'问题摘要')+'。'
   }

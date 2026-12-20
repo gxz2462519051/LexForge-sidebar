@@ -1,6 +1,6 @@
 {
   "name": "cn-quick-tray",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
   "mcpServers": "./.mcp.json",
   "interface": {
