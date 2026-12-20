@@ -4,9 +4,19 @@ Choose from 54 editable prompts across nine practice areas. Contract review supp
 
 The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
 
+Use the three configurable shortcuts for contract review, research and drafting. Selecting a recent item opens a preview. Sending and attaching depend on host support. Shortcut IDs use local browser storage where available.
+
+| Codex | Antigravity |
+|:--:|:--:|
+| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+
+| Contract review | Shortcut settings |
+|:--:|:--:|
+| ![Review](docs/quick.png) | ![Settings](docs/pins.png) |
+
 ![LexForge Overview](docs/preview.png)
 
-*Codex interface in a simulated host with public catalog entries or fictional examples. Click an image to enlarge.*
+*Both interfaces in simulated hosts with public catalog entries or fictional examples. Click an image to enlarge.*
 
 | **Set review options** | **Verification templates** |
 |:--|:--|

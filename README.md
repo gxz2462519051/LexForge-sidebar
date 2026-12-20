@@ -1,12 +1,24 @@
 # LexForge · 法律工作台
 
-[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.3.0 预览版
+[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.4.0 预览版
 
 从合同条款到证据目录，选择一项任务，填写脱敏材料，检查完整指令，再交给当前会话。
 
+窄栏保留双行指令、常用、我的、技能和分类。搜索时收起快捷入口和最近使用。点击指令标题或最近记录先预览，填参后可复制，发送和挂载取决于宿主能力。Codex 另有「仅参考」入口。
+
+在底部打开「快捷设置」，为左、中、右三个位置分别选择指令或恢复默认。默认入口按当前会话生成审查、检索或起草指令。浏览器本地存储只记录所选指令 ID，受限宿主可能仅在本次打开时有效。
+
+| Codex | Antigravity |
+|:--:|:--:|
+| ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
+
+| 快捷审查 | 自定义快捷入口 |
+|:--:|:--:|
+| ![Review](docs/quick.png) | ![Settings](docs/pins.png) |
+
 ![LexForge 法律工作台与常用指令](docs/preview.png)
 
-*Codex 面板在模拟宿主中运行，使用公开目录或虚构示例。点击图片可查看大图。*
+*双端面板在模拟宿主中运行，使用公开目录或虚构示例。点击图片可查看大图。*
 
 | **填写合同审查表单** | **查看核验模板** |
 |:--|:--|

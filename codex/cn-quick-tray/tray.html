@@ -1079,7 +1079,7 @@
 .header-top{min-width:0}
 @media(max-width:580px){
  .tabs{gap:5px 6px}.tab-btn{padding:5px 9px;border-radius:9px}
- .tab-btn[data-tab=reference]{margin-left:auto}
+
  .header{padding:12px 12px 10px}.main{padding:10px 12px 24px}
  .cat-row{grid-template-columns:40px 1fr 90px;gap:7px;padding:8px}
  .cat-row-acts{grid-column:2/-1;justify-content:flex-end}
@@ -1088,7 +1088,7 @@
  .cat-row-acts .btn{padding:5px 9px}
  .row-act-btn.fav{font-size:16px}
  .row-main{min-width:0}.row-top{gap:4px}
- .brand-logo{font-size:0}.brand-logo:before{content:'⚡';font-size:14px}
+ .brand-logo{font-size:0}
  .row-card{border-radius:12px}
  .header-actions .icon-btn{width:29px;height:29px}
  .recent-bar{margin-bottom:11px}
@@ -1131,8 +1131,103 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
 .lex-cite [role=status]{color:#805011;margin-top:12px}
 .lex-cite [hidden]{display:none!important}
 @media(max-width:560px){.lex-cite article{grid-template-columns:1fr}.lex-cite>div{flex-wrap:wrap}}
+</style><style>
+:root {--lf-ink:#183c5a;--lf-soft:#eff4f8;--lf-gold:#94631d;--lf-safe:#226b54;--accent:#214c70;--accent-hover:#153951;--accent-soft:#eaf2f9;--text-primary:#192f43;--text-secondary:#53687a;--text-tertiary:#637789}
+:root[data-theme=dark]{--lf-ink:#b7d9fa;--lf-soft:#243544;--lf-gold:#eabe78;--lf-safe:#91d9ba;--accent:#36658b;--accent-hover:#345877;--accent-soft:#263f56;--text-primary:#e7eef6;--text-secondary:#c3d0df;--text-tertiary:#a7bccc}
+.brand-title{color:var(--text-primary);letter-spacing:0}
+.ml-bar{background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:9px;color:var(--text-primary);box-shadow:none}
+.ml-bar b,.ml-bar button,.ml-bar .lex-links summary{color:var(--lf-ink)}
+.ml-bar button{border-color:var(--border-primary);background:var(--bg-primary)}
+.ml-bar button:hover{background:var(--lf-soft)}
+.ml-bar small,.ml-bar .lex-links p{color:var(--text-secondary)}
+.ml-bar label{color:var(--lf-safe);font-weight:500}
+.ml-bar input{accent-color:var(--lf-safe)}
+.tabs .tab-btn.active{color:var(--lf-ink);background:var(--lf-soft)}
+
+#fast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 9px}
+#fast button{min-width:0;max-width:none;display:block;font:600 13px/1.5 var(--font);padding:9px 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;border-radius:7px;background:var(--lf-soft);color:var(--lf-ink);cursor:pointer}
+#fast button:hover,.row-actions .send:hover{background:#214c70;color:white}
+.main.filtered :is(#fast,#recentBar){display:none!important}
+#lfPins{margin:auto;max-width:calc(100% - 20px);width:390px;background:var(--bg-primary);color:var(--text-primary);border:1px solid var(--border-primary);border-radius:12px;padding:18px}
+#lfPins::backdrop{background:#102b4666}
+#lfPins select{display:block;width:100%;margin:5px 0 12px;padding:8px;color:inherit;background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:6px}
+#lfPins h3{margin-bottom:12px}
+#lfPins form>div{display:flex;gap:8px;flex-wrap:wrap}
+#categoryMenu{font:inherit;font-size:12px;padding:4px 2px;min-width:54px;max-width:100px;color:var(--lf-ink);background:var(--bg-primary);border:1px solid var(--border-primary);border-radius:6px}
+#categoryMenu.picked{border-color:var(--lf-ink)}
+#cmdGrid.compact{gap:0;grid-template-columns:minmax(0,1fr)}
+#cmdGrid .row-card{min-width:0;background:var(--bg-primary);border:0;border-bottom:1px solid var(--border-primary);border-radius:0;align-items:center;padding:10px 3px;gap:8px;box-shadow:none;transform:none}
+#cmdGrid .row-card:hover{background:var(--lf-soft)}
+#cmdGrid .row-icon{width:30px;height:32px;display:grid;place-items:center;border-radius:7px;color:var(--lf-ink);background:var(--lf-soft);font-size:16px}
+#cmdGrid .row-title{font-size:14px;color:var(--text-primary);font-weight:600}
+#cmdGrid .row-desc{font-size:12px;color:var(--text-secondary);margin-top:3px}
+.row-actions{gap:1px}
+.row-actions .row-act-btn{border:0;background:none;color:var(--text-secondary);width:26px;height:30px}
+.row-actions .fav.active{color:var(--lf-gold)}
+.row-actions .send{background:var(--lf-soft);color:var(--lf-ink);width:39px;font-size:12px}
+#recentBar{margin:0 0 6px;padding:2px 0;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+#recentBar>*{white-space:nowrap;flex:none;font-size:12px}
+#recentBar button{border:0;background:transparent;color:var(--lf-ink);padding:5px}
+.shell>.ml-bar{width:100%;margin:0 auto;border-width:1px 0 0;border-radius:0;padding:7px 12px;flex:none}
+.shell>.ml-bar>div{gap:6px;justify-content:space-between}
+.shell>.ml-bar button{font-size:12px;padding:4px 6px}
+.shell>.ml-bar small{margin-top:3px}
+@media(max-width:680px){
+ .shell{height:100dvh;display:flex;flex-direction:column}
+ .shell .header{padding:11px 11px 0;flex:none}
+ .header .header-top{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:4px;margin:0 0 10px}
+ .header .header-actions{width:auto;gap:2px;flex:none}
+ .header .brand{min-width:0;gap:6px}
+ .header .brand-title span{display:none}
+ .header .brand-title{font-size:15px!important;white-space:nowrap!important}
+ .header .brand-logo{width:29px;height:29px}
+ .header .brand-sub,#surfaceModePill,.shell>.ml-bar b,.shell>.ml-bar small,.row-pill{display:none}
+ .header .icon-btn{width:28px;height:29px;background:transparent;color:var(--lf-ink);border:0;font-size:17px}
+ .header .search-box{background:var(--lf-soft);padding:7px 9px;border-radius:7px}
+ .header .search-row{margin:0}
+ .header #mainTabs{display:flex;align-items:center;justify-content:space-between;padding:5px 0;gap:1px;flex-wrap:wrap;overflow:visible}
+ #mainTabs .tab-btn{padding:6px 4px;border-radius:5px;font-size:13px}
+ #mainTabs .tab-badge{display:none}
+ #mainTabs .tab-btn.active{font-weight:600}
+ #mainTabs #categoryMenu{max-width:70px}
+ .shell .main{padding:10px 11px;overflow:auto;min-height:0;flex:1}
+ .shell .container{padding:0}
+ #globalHintBanner{font-size:12px;padding:6px;margin-bottom:7px}
+ #globalHintBanner button{white-space:nowrap}
+ #cmdGrid{grid-template-columns:minmax(0,1fr)}
+ .shell>.ml-bar{padding:6px 9px}
+ .shell>.ml-bar>div{gap:3px;font-size:12px}
+ .shell>.ml-bar button{padding:4px 5px}
+ .modal{max-width:100%;min-width:0}
+}
+@media(max-width:365px){
+ #cmdGrid .row-icon{display:none}
+ #mainTabs .tab-btn{font-size:12px;padding:6px 2px}
+ .shell>.ml-bar button{padding:4px 3px}
+}
+#cmdGrid .row-actions{display:flex;flex-flow:row nowrap;align-items:center;gap:0}
+#cmdGrid .row-desc{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis}
+#cmdGrid .row-main{min-width:0;flex:1}
+#cmdGrid .row-card .row-title{line-height:1.5}
+#cmdGrid .row-actions .send{margin-left:3px}
+#cmdGrid .row-actions .fav.active{color:var(--lf-gold)}
+#cmdGrid .row-card:hover .row-icon{color:var(--lf-ink)}
+#recentBar button:hover{background:var(--lf-soft)}
+#mainTabs .tab-btn.active{border-color:transparent}
+@media(max-width:680px){
+ #mainTabs .tab-btn{border:0;background:none;padding-block:7px;border-radius:0;border-bottom:2px solid transparent}
+ #mainTabs .tab-btn.active{border-bottom-color:var(--lf-ink);color:var(--lf-ink)}
+ #mainTabs .tab-btn[data-tab=reference]{margin:0}
+ .header .status-dot-wrap{flex:none}
+ #cmdGrid .row-title{overflow-wrap:anywhere}
+}
 </style></head>
 <body>
+<dialog id="lfPins" aria-labelledby="lfPinsTitle"><form method="dialog">
+<h3 id="lfPinsTitle">自定义快捷入口</h3>
+<label>左侧<select></select></label><label>中间<select></select></label><label>右侧<select></select></label>
+<div><button type="button" class="btn" id="lfReset">恢复默认</button><button class="btn" value="cancel">取消</button><button class="btn btn-primary" value="save">保存</button></div>
+</form></dialog>
 <div class="shell">
   <header class="header">
     <div class="header-top">
@@ -1140,7 +1235,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
         <div class="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#102b46"/><path d="M16 13h8v30h22v8H16z" fill="#fff"/><path d="M30 13h21v7H30zm0 13h15v7H30z" fill="#e7bb70"/></svg></div>
         <div style="display:flex; align-items:center; gap:6px; min-width:0;">
           <div>
-            <h1 class="brand-title">LexForge · 法律工作台</h1>
+            <h1 class="brand-title"><span>LexForge · </span>法律工作台</h1>
             <p class="brand-sub">九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。</p>
           </div>
           <span class="status-dot-wrap" title="连接状态"><span class="status-dot" id="statusDot"></span></span>
@@ -1150,14 +1245,14 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
         <span class="mode-pill" id="surfaceModePill">正在连接...</span>
         <button class="icon-btn" id="btnToggleDensity" type="button" title="切换「紧凑发射栏 / 详细卡片」视图">☰</button>
         <button class="icon-btn primary" id="btnNewCustom" type="button" title="新建自定义指令">＋</button>
-        <button class="icon-btn" id="btnManage" type="button" title="自定义管理（改分类 / 隐藏指令 / 导出备份）">⚙️</button>
+        <button class="icon-btn" id="btnManage" type="button" title="自定义管理（改分类 / 隐藏指令 / 导出备份）">⚙</button>
         <button class="icon-btn" id="btnRefresh" type="button" title="重新扫描本机技能与自定义指令">↻</button>
       </div>
     </div>
 
     <div class="search-row">
       <div class="search-box">
-        <span>🔎</span>
+        <span>⌕</span>
         <input id="searchInput" type="text" placeholder="搜索指令、技能或拼音首字母" />
         <button class="search-clear" id="btnClearSearch" type="button" title="清空搜索">✕</button>
         <span class="kbd">/</span>
@@ -1168,7 +1263,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
   </header>
 
   <main class="main">
-<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="lexCite" type="button">引文清单</button><button id="mlErase" type="button">清空最近使用</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
+
     <div class="container">
       <div class="tip-banner hidden" id="globalHintBanner">
         <div>
@@ -1182,6 +1277,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
       <div class="grid" id="cmdGrid"></div>
     </div>
   </main>
+<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="lexCite" type="button">引文清单</button><button id="mlErase" type="button">清空最近</button><button id="lfConfigure" type="button">快捷设置</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
 </div>
 
 <!-- 填参 / 预览与执行弹窗 -->
@@ -1200,7 +1296,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
           <span>📂 归属分类：</span>
           <select id="rmMoveGroup"></select>
         </div>
-        <button class="btn btn-sm btn-ghost" id="rmBtnHide" type="button" title="从主列表隐藏此指令，随时可在右上角⚙️恢复">🙈 隐藏此指令</button>
+        <button class="btn btn-sm btn-ghost" id="rmBtnHide" type="button" title="从主列表隐藏此指令，随时可在右上角⚙恢复">🙈 隐藏此指令</button>
       </div>
       <div id="rmVarsWrap"></div>
       <div class="field" style="margin-bottom:0;">
@@ -1236,7 +1332,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
             <option value="write">✍️ 写作润色</option>
             <option value="search">🔍 检索调研</option>
             <option value="workflow">🧠 思考协作</option>
-            <option value="system">⚙️ 系统工具</option>
+            <option value="system">⚙ 系统工具</option>
           </select>
         </div>
       </div>
@@ -1286,7 +1382,7 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
   <div class="modal" role="dialog" aria-modal="true" style="max-width:620px;">
     <div class="modal-head">
       <div>
-        <h3 class="modal-title">⚙️ 定制快捷指令栏</h3>
+        <h3 class="modal-title">⚙ 定制快捷指令栏</h3>
         <div class="field-hint">自由增删改分类、隐藏不用的指令或导入导出备份</div>
       </div>
       <button class="btn btn-sm btn-ghost" id="mmClose" type="button">✕</button>
@@ -1474,7 +1570,7 @@ function mlFields() {
   const choices={'审查立场':['甲方','乙方','双方中立'],'合同类型':['买卖合同','服务合同','租赁合同','技术合同','其他'],'风险偏好':['审慎','均衡','灵活']};
   document.querySelectorAll('#rmVarsWrap .rm-var-input').forEach(input=>{
     const field=state.runVars[Number(input.dataset.vidx)];
-    const options=Object.hasOwn(choices,field.name)?choices[field.name]:null;
+    const options=state.runTarget.choices || (Object.hasOwn(choices,field.name)?choices[field.name]:null);
     if(!options&&field.name!=='脱敏材料')return;
     const el=document.createElement(options?'select':'textarea');
     el.className=input.className;
@@ -1515,11 +1611,11 @@ const DEFAULT_CATS = [
   { id: "ai", label: "外部AI", short: "外部AI", icon: "🤖", color: "ai" },
   { id: "contract", label: "合同与文书", short: "合同文书", icon: "📑", color: "legal" },
   { id: "law", label: "法条与类案", short: "法条类案", icon: "📕", color: "legal" },
-  { id: "cite", label: "核验与引注", short: "核验引注", icon: "🔎", color: "write" },
+  { id: "cite", label: "核验与引注", short: "核验引注", icon: "⌕", color: "write" },
   { id: "write", label: "写作润色", short: "写作", icon: "✍️", color: "write" },
   { id: "search", label: "检索调研", short: "检索", icon: "🌐", color: "teal" },
   { id: "workflow", label: "思考协作", short: "协作", icon: "🧠", color: "workflow" },
-  { id: "system", label: "系统工具", short: "系统", icon: "⚙️", color: "muted" },
+  { id: "system", label: "系统工具", short: "系统", icon: "⚙", color: "muted" },
 ];
 
 const COLOR_OPTIONS = [
@@ -1826,8 +1922,8 @@ function renderTabs() {
   const btns = [
     {
       id: "favorites",
-      long: "⭐ 常用",
-      short: "⭐ 常用",
+      long: "常用",
+      short: "常用",
       cnt: all.filter((i) => favSet.has(i.id)).length,
     },
     ...cats.map((c) => ({
@@ -1848,7 +1944,7 @@ function renderTabs() {
   btns.splice(2,0,...['custom','skills'].map((id,i)=>({id,long:i?'技能':'我的',short:i?'技能':'我的',cnt:all.filter(x=>i?x.is_skill:x.is_custom).length})))
   btns.push({id:'reference',short:'仅参考',long:'仅参考',cnt:getAllItems().filter(x=>x.exclusive).length})
   const catOptions=btns.filter(x=>cats.some(c=>c.id===x.id)&&x.cnt)
-  const compact=isCompactView()
+  const compact=window.innerWidth<=680
   nav.innerHTML = btns.filter(x=>!compact||!cats.some(c=>c.id===x.id)).filter(x=>x.cnt||['all','favorites','custom','skills','reference'].includes(x.id))
     .map(
       (b) =>
@@ -1892,7 +1988,7 @@ function renderRecentBar() {
     valid
       .map(
         ({ item }) =>
-          `<button class="recent-pill" data-recent-id="${esc(item.id)}" type="button">${esc(item.icon || '⚡')} ${esc(item.title)}</button>`
+          `<button class="recent-pill" data-recent-id="${esc(item.id)}" type="button">${esc(item.title)}</button>`
       )
       .join("");
 }
@@ -1982,9 +2078,7 @@ function renderCardHtml(item, favSet, direct, compact, canAttach) {
 
   if (compact) {
     const badgeText = item.badge || (item.slash && item.slash !== item.title ? item.slash : "");
-    const sendTitle = item.exclusive?"查看参考":direct
-      ? (vars.length ? "填参并发送到当前对话" : "直接发送到当前对话")
-      : (state.canCreateConversation ? "调用/发起新对话" : "复制调用");
+    const sendTitle = "预览指令与参数";
     return `
       <article class="row-card" data-act="preview" data-id="${esc(item.id)}" title="${esc(item.description || item.title)}">
         <div class="row-icon">${esc(item.icon || '⚡')}</div>
@@ -1997,9 +2091,9 @@ function renderCardHtml(item, favSet, direct, compact, canAttach) {
         </div>
         <div class="row-actions">
           <button class="row-act-btn fav ${isFav ? 'active' : ''}" data-act="fav" data-id="${esc(item.id)}" type="button" title="${isFav ? '取消收藏' : '置顶收藏'}">${isFav ? '★' : '☆'}</button>
-          ${canAttach ? `<button class="row-act-btn attach" data-act="attach" data-id="${esc(item.id)}" type="button" title="填入草稿">📎</button>` : ""}
+          ${canAttach ? `<button class="row-act-btn attach" data-act="attach" data-id="${esc(item.id)}" type="button" title="填入草稿">↳</button>` : ""}
           <button class="row-act-btn" data-act="${item.is_custom ? 'edit' : 'preview'}" data-id="${esc(item.id)}" type="button" title="${item.is_custom ? '编辑自定义指令' : '预览 / 换分类 / 隐藏 / 另存为模板'}">${item.is_custom ? '✎' : '⋯'}</button>
-          <button class="row-act-btn send" data-act="run" data-id="${esc(item.id)}" type="button" title="${sendTitle}">${item.exclusive?"查看":direct?(vars.length?"填参":"⚡"):"复制"}</button>
+          <button class="row-act-btn send" data-act="preview" data-id="${esc(item.id)}" type="button" title="${sendTitle}">${item.exclusive?"查看":vars.length?"填参":"预览"}</button>
         </div>
       </article>
     `;
@@ -2078,6 +2172,8 @@ function handleQuickInvoke(item) {
 }
 
 function renderGrid() {
+  document.querySelector('.main').classList.toggle('filtered',!!state.query.trim()||state.activeTab!=='all')
+  renderFast()
   updateCounts();
   syncDensityButton();
   const grid = $("cmdGrid");
@@ -2159,7 +2255,7 @@ function openRunModal(item) {
       const res = await callTool("cmd_toggle_hide", { cmd_id: item.id, hide: true });
       hydrate(res, true);
       closeRunModal();
-      showToast(`已隐藏「${item.title}」，随时可在右上角 ⚙️ 恢复`, "ok");
+      showToast(`已隐藏「${item.title}」，随时可在右上角 ⚙ 恢复`, "ok");
     } catch (err) {
       showToast(err.message, "err");
     }
@@ -2181,11 +2277,6 @@ function openRunModal(item) {
     varsWrap.innerHTML = "";
   }
 
-  if(item.choices){
-    const old=varsWrap.querySelector('input')
-    const select=document.createElement('select');select.className=old.className;select.dataset.vidx="0"
-    item.choices.forEach(c=>select.add(new Option(c,c)));select.onchange=syncRunPreview;old.replaceWith(select)
-  }
   $('rmQuickBar').style.display=item.shortcut?'none':''
   syncRunPreview();
   $("rmPreview").oninput = () => {
@@ -2574,6 +2665,7 @@ function bindEvents() {
 
   // 按 "/" 快速聚焦搜索框，按 Esc 关闭弹窗，按 Ctrl+Enter 在弹窗内快速执行/保存
   document.addEventListener("keydown", (e) => {
+    if ($("lfPins").open) return;
     if(e.isComposing)return;
     if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement?.tagName)) {
       e.preventDefault();
@@ -2599,7 +2691,6 @@ function bindEvents() {
   };
   let resizeTimer = null;
   window.addEventListener("resize", () => {
-    if (state.compactMode !== null) return;
     clearTimeout(resizeTimer);
     resizeTimer = setTimeout(() => renderGrid(), 120);
   });
@@ -2762,16 +2853,57 @@ const menu=[
 ['拟','文书起草','梳理事实 · 确认提纲 · 形成初稿','文书类型',['法律意见书','民事起诉状','代理词','律师函'],v=>'请根据当前对话的材料准备一份'+v+'。\n先梳理事实时间线、证据、我方诉求和对方可能的抗辩，集中询问必要的缺失信息。给出提纲供我确认后再写正文，标注待补事实并核实全部引用。']]
 
 
+
+const pinKey='lexforge.pins.v1'
+let pins=[]
+try {
+  const saved=JSON.parse(localStorage.getItem(pinKey))
+  if(Array.isArray(saved)&&saved.length===3&&saved.every(x=>typeof x==='string')) pins=saved
+} catch {}
+function renderFast(){
+  const items=getAllItems().filter(x=>!x.exclusive)
+  $('fast').replaceChildren()
+  menu.forEach(([icon,title,description,label,choices,make],index)=>{
+    const item=pins[index] ? items.find(x=>x.id===pins[index]) : null
+    const button=document.createElement('button')
+    button.type='button'
+    button.textContent=item?.title||title
+    button.title=item ? item.title+' · '+(item.description||'') : description
+    button.onclick=()=>openRunModal(item||{
+      id:'quick:'+index,icon,title,description,group:'contract',shortcut:true,choices,
+      template:make('{{'+label+'|'+choices[0]+'}}')
+    })
+    $('fast').append(button)
+  })
+}
+function setupPins(){
+  const dialog=$('lfPins')
+  const slots=[...dialog.querySelectorAll('select')]
+  $('lfConfigure').onclick=()=>{
+    const items=getAllItems().filter(x=>!x.exclusive)
+    slots.forEach((slot,i)=>{
+      slot.replaceChildren(new Option('默认 · '+menu[i][1],''))
+      for(const item of items) slot.add(new Option(item.title,item.id))
+      slot.value=items.some(x=>x.id===pins[i])?pins[i]:''
+    })
+    dialog.showModal()
+  }
+  $('lfReset').onclick=()=>slots.forEach(slot=>slot.value='')
+  dialog.querySelector('form').onsubmit=e=>{
+    if(e.submitter?.value!=='save')return
+    pins=slots.map(slot=>slot.value)
+    renderFast()
+    try{localStorage.setItem(pinKey,JSON.stringify(pins))}
+    catch{showToast('宿主限制存储，本次打开期间有效','ok')}
+  }
+}
+
+setupPins()
 bindEvents()
-menu.forEach(([icon,title,desc,label,choices,make],idx)=>{
- const btn=document.createElement('button');btn.textContent=title;btn.className='btn btn-sm'
- btn.onclick=()=>openRunModal({id:'quick:'+idx,title,description:desc,group:'contract',shortcut:true,choices,template:make('{{'+label+'|'+choices[0]+'}}')})
- $('fast').append(btn)
-})
 const theme=matchMedia('(prefers-color-scheme:dark)')
 theme.onchange=()=>document.documentElement.dataset.theme=theme.matches?'dark':'light';theme.onchange()
 try{
- const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.3.0'},appCapabilities:{},protocolVersion:'2026-01-26'})
+ const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.4.0'},appCapabilities:{},protocolVersion:'2026-01-26'})
  state.hostCaps=r.hostCapabilities||{}
  post({method:'ui/notifications/initialized',params:{}})
  updateSurfaceIndicator()
