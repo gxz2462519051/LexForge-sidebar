@@ -1,14 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
-  <defs>
-    <linearGradient id="qbg" x1="14" y1="14" x2="114" y2="114" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0F766E"/>
-      <stop offset="55%" stop-color="#0284C7"/>
-      <stop offset="100%" stop-color="#2563EB"/>
-    </linearGradient>
-  </defs>
-  <rect x="12" y="12" width="104" height="104" rx="26" fill="url(#qbg)"/>
-  <rect x="13" y="13" width="102" height="102" rx="25" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
-  <!-- 精致斜杠 + 闪电快捷符号 -->
-  <path d="M51 92L37 92L55 36L69 36L51 92Z" fill="#FFFFFF" fill-opacity="0.92"/>
-  <path d="M84 36L66 66H80L72 94L96 60H81L84 36Z" fill="#FDE047" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#122c48"/><g fill="none" stroke="#f3ce87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V11l12 7a24 24 0 0 1 14 0l12-7v12"/><path d="M32 22v29m-10 0h20M12 28h40M18 28l-8 14h16zm28 0-8 14h16z"/></g></svg>

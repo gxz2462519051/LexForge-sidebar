@@ -1,4 +1,10 @@
-# Zh Assist · Sidebar Tools
+# MaomaoLaw · Legal Workbench
+
+Choose from 54 editable prompts across nine practice areas. Contract review supports role, risk and output options. The prompts request sources and distinguish assumptions from evidence. They cannot independently verify citations or calculate legal deadlines. Recent activity can be cleared locally.
+
+The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
+
+![Demo with simulated host](docs/preview.png)
 
 Find and customize Chinese prompts in Codex or Antigravity. Both hosts share local templates. Optional Antigravity title rewriting reads local transcripts and can reveal topics in the sidebar.
 

@@ -1,1 +1,16 @@
-{"name":"cn-quick-tray","version":"0.3.1","description":"在当前会话旁选择中文指令。","mcpServers":"./.mcp.json","interface":{"displayName":"快捷指令台","shortDescription":"共享指令、拼音搜索与本机技能","longDescription":"从会话侧栏编辑指令，根据宿主能力填入草稿或直接发送。","developerName":"中文助手","category":"Productivity","brandColor":"#30665f","logo":"./tray.svg","composerIcon":"./tray.svg"}}
+{
+  "name": "cn-quick-tray",
+  "version": "0.2.0",
+  "description": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MaomaoLaw · 法律工作台",
+    "shortDescription": "法律工作台",
+    "longDescription": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
+    "developerName": "MaomaoLaw",
+    "category": "Productivity",
+    "brandColor": "#153858",
+    "logo": "./tray.svg",
+    "composerIcon": "./tray.svg"
+  }
+}

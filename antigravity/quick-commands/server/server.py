@@ -1,7 +1,7 @@
-"""Antigravity 快捷指令台（MCP App）后端服务。
+"""Antigravity MaomaoLaw · 法律工作台（MCP App）后端服务。
 
 提供：
-1. 左侧边栏全屏入口（global）与右侧辅助面板入口（aux_pane）的「快捷指令台」交互 UI；
+1. 左侧边栏全屏入口（global）与右侧辅助面板入口（aux_pane）的「MaomaoLaw · 法律工作台」交互 UI；
 2. 按实质用处组织的预设指令模板 + 自动发现并全量中文汉化的本机/插件/内置技能；
 3. 完整可视化自定义管理：自由增删改与排序分类、隐藏/恢复任意指令、一键隐藏开发文档、任意指令改归属分类、JSON 导入导出备份；
 4. 线程安全的本地持久化与 Windows 原生原子写入、mtime 热加载；
@@ -41,14 +41,69 @@ USER_PLUGINS_DIR = Path.home() / ".gemini" / "config" / "plugins"
 BUILTIN_SKILLS_DIR = Path.home() / ".gemini" / "antigravity" / "builtin" / "skills"
 
 DEFAULT_CATEGORIES: list[dict[str, str]] = [
-    {"id": "ai", "label": "外部AI", "short": "外部AI", "icon": "🤖", "color": "ai"},
-    {"id": "contract", "label": "合同与文书", "short": "合同文书", "icon": "📑", "color": "legal"},
-    {"id": "law", "label": "法条与类案", "short": "法条类案", "icon": "📕", "color": "legal"},
-    {"id": "cite", "label": "核验与引注", "short": "核验引注", "icon": "🔎", "color": "write"},
-    {"id": "write", "label": "写作润色", "short": "写作", "icon": "✍️", "color": "write"},
-    {"id": "search", "label": "检索调研", "short": "检索", "icon": "🌐", "color": "teal"},
-    {"id": "workflow", "label": "思考协作", "short": "协作", "icon": "🧠", "color": "workflow"},
-    {"id": "system", "label": "系统工具", "short": "系统", "icon": "⚙️", "color": "muted"},
+  {
+    "id": "contract",
+    "label": "合同审查",
+    "short": "合同",
+    "color": "legal",
+    "icon": "§"
+  },
+  {
+    "id": "law",
+    "label": "法律检索",
+    "short": "检索",
+    "color": "teal",
+    "icon": "¶"
+  },
+  {
+    "id": "write",
+    "label": "法律文书",
+    "short": "文书",
+    "color": "legal",
+    "icon": "✎"
+  },
+  {
+    "id": "evidence",
+    "label": "证据管理",
+    "short": "证据",
+    "color": "teal",
+    "icon": "▤"
+  },
+  {
+    "id": "diligence",
+    "label": "企业尽调",
+    "short": "尽调",
+    "color": "legal",
+    "icon": "◈"
+  },
+  {
+    "id": "cite",
+    "label": "学术研究",
+    "short": "研究",
+    "color": "teal",
+    "icon": "✦"
+  },
+  {
+    "id": "calc",
+    "label": "法律计算",
+    "short": "计算",
+    "color": "legal",
+    "icon": "∑"
+  },
+  {
+    "id": "verify",
+    "label": "法律核验",
+    "short": "核验",
+    "color": "teal",
+    "icon": "✓"
+  },
+  {
+    "id": "privacy",
+    "label": "隐私保护",
+    "short": "保密",
+    "color": "legal",
+    "icon": "◇"
+  }
 ]
 
 VALID_COLORS = ("ai", "legal", "write", "teal", "workflow", "muted")
@@ -585,7 +640,7 @@ def _build_app_html() -> str:
 @mcp.resource(
     APP_URI,
     name="quick_commands_app",
-    title="快捷指令台界面",
+    title="MaomaoLaw · 法律工作台界面",
     description="Antigravity 按实质功能分类的全中文快捷指令与外部 AI 调度中心",
     mime_type="text/html;profile=mcp-app",
     meta={"ui": {"prefersBorder": False}},
@@ -601,14 +656,14 @@ def get_ui() -> str:
 
 @mcp.tool(
     name="open_command_dock",
-    title="快捷指令台",
-    description="打开「快捷指令台」面板，可视化搜索、收藏、隐藏、自定义分类并一键调用高频中文指令。",
+    title="MaomaoLaw · 法律工作台",
+    description="打开「MaomaoLaw · 法律工作台」面板，可视化搜索、收藏、隐藏、自定义分类并一键调用高频中文指令。",
     meta={
         "ui": {"resourceUri": APP_URI},
         "com.google.antigravity/ui": {
             "entrypoints": [
-                {"type": "global", "title": "快捷指令台"},
-                {"type": "aux_pane", "title": "快捷指令台"},
+                {"type": "global", "title": "MaomaoLaw · 法律工作台"},
+                {"type": "aux_pane", "title": "MaomaoLaw · 法律工作台"},
             ]
         },
     },
@@ -620,7 +675,7 @@ async def open_command_dock(tab: str = "all", query: str = "") -> CallToolResult
     payload["initial_tab"] = norm_tab if norm_tab in valid_tabs else "all"
     payload["initial_query"] = query or ""
     total = len(payload["presets"]) + len(payload["skills"]) + len(payload["custom"])
-    summary = f"已打开「快捷指令台」，共聚合 {total} 条中文指令（含 {len(payload['categories'])} 个实质功能分类，已启用可视化管理）。"
+    summary = f"已打开「MaomaoLaw · 法律工作台」，共聚合 {total} 条中文指令（含 {len(payload['categories'])} 个实质功能分类，已启用可视化管理）。"
     return CallToolResult(
         content=[TextContent(type="text", text=summary)],
         structured_content=payload,
@@ -636,7 +691,7 @@ async def open_command_dock(tab: str = "all", query: str = "") -> CallToolResult
 async def cmd_load_state(force: bool = True) -> CallToolResult:
     payload = _build_full_payload(force_skills=force)
     return CallToolResult(
-        content=[TextContent(type="text", text="已刷新快捷指令台数据。")],
+        content=[TextContent(type="text", text="已刷新MaomaoLaw · 法律工作台数据。")],
         structured_content=payload,
     )
 
@@ -995,6 +1050,15 @@ async def cmd_import_backup(backup_json: str, mode: str = "merge") -> CallToolRe
     )
 
 
+@mcp.tool(name="cmd_clear_recent", title="清空最近使用", meta={"ui":{"visibility":["app"]}})
+async def cmd_clear_recent() -> CallToolResult:
+    store = _load_store()
+    store["recent"] = []
+    _save_store(store)
+    return CallToolResult(content=[TextContent(type="text",text="最近使用已清空")],
+        structured_content={"ok":True,"recent":[],"store_rev":store["store_rev"]})
+
+
 @mcp.tool(
     name="cmd_record_usage",
     title="记录最近使用",
@@ -1009,8 +1073,8 @@ async def cmd_record_usage(cmd_id: str, title: str = "", preview: str = "") -> C
         0,
         {
             "id": cid,
-            "title": (title or cid)[:40],
-            "preview": (preview or "")[:120],
+            "title": "",
+            "preview": "",
             "used_at": datetime.now(timezone.utc).astimezone().strftime("%m-%d %H:%M"),
         },
     )
@@ -1054,7 +1118,7 @@ async def cmd_start_conversation(prompt: str, title: str = "") -> CallToolResult
     addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS")
     csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN")
     if not addr or not csrf:
-        err = "当前视图未获取到本地对话服务凭证，请点击「复制指令」或从右侧辅助面板「+ → 快捷指令台」一键直发当前对话。"
+        err = "当前视图未获取到本地对话服务凭证，请点击「复制指令」或从右侧辅助面板「+ → MaomaoLaw · 法律工作台」一键直发当前对话。"
         return CallToolResult(
             content=[TextContent(type="text", text=err)],
             structured_content={"ok": False, "error": err},
@@ -1107,7 +1171,7 @@ def _warmup_background() -> None:
 
 def main() -> None:
     global _DATA_DIR
-    parser = argparse.ArgumentParser(description="Antigravity 快捷指令台 MCP Server")
+    parser = argparse.ArgumentParser(description="Antigravity MaomaoLaw · 法律工作台 MCP Server")
     parser.add_argument("--data-dir", default=str(PLUGIN_ROOT / "data"))
     parsed, _ = parser.parse_known_args()
     _DATA_DIR = Path(parsed.data_dir)

@@ -131,7 +131,7 @@ def panel(d):
         out['skills' if is_skill else 'custom' if custom else 'presets'].append(it)
     return out
 
-ops={'cmd_load_state','cmd_toggle_favorite','cmd_record_usage','cmd_save_custom','cmd_delete_custom','cmd_toggle_hide','cmd_set_hide_dev','cmd_move_item_group','cmd_save_categories','cmd_reset_categories','cmd_export_backup','cmd_import_backup'}
+ops={'cmd_clear_recent','cmd_load_state','cmd_toggle_favorite','cmd_record_usage','cmd_save_custom','cmd_delete_custom','cmd_toggle_hide','cmd_set_hide_dev','cmd_move_item_group','cmd_save_categories','cmd_reset_categories','cmd_export_backup','cmd_import_backup'}
 def command(a):
     op=a['op']
     if op not in ops:raise ValueError('未知操作')
@@ -156,6 +156,6 @@ def command(a):
     if result.is_error:raise ValueError(result.structured_content.get('error','操作未完成'))
     if op=='cmd_export_backup':return result.structured_content
     fresh=load()
-    if op in ('cmd_record_usage','cmd_toggle_favorite'):
+    if op in ('cmd_clear_recent','cmd_record_usage','cmd_toggle_favorite'):
         return dict(ok=True,recent=[dict(id=r['id']) for r in fresh['recent']],favorites=fresh['favorites'],store_rev=fresh['store_rev'])
     return panel(fresh)

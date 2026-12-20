@@ -1,12 +1,11 @@
 {
   "name": "quick-commands",
-  "displayName": "快捷指令台",
-  "description": "可视化替代难记的 / 斜杠菜单：整合 Antigravity 斜杠命令中文释义、通用办公模板、自动发现的本机技能与个人自定义指令库，支持在左侧边栏全屏管理或右侧辅助面板一键直发当前对话。",
-  "version": "1.1.0",
+  "displayName": "MaomaoLaw · 法律工作台",
+  "description": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
+  "version": "0.2.0",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开快捷指令台面板",
-    "在右侧面板打开快捷指令台，方便我边审合同边调用指令",
-    "查看我当前可用的斜杠命令与已安装技能"
+    "打开MaomaoLaw · 法律工作台",
+    "用合同深度审查模板预览风险清单"
   ]
 }

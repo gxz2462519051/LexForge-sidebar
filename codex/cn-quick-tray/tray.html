@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>快捷指令台 · Codex</title>
+<title>MaomaoLaw · 法律工作台</title>
 <style>
   :root {
     --bg-primary: var(--color-background-primary, #ffffff);
@@ -1095,17 +1095,43 @@
 }
 @media(max-width:340px){.header{padding:8px}.main{padding:8px}.cat-row{grid-template-columns:32px minmax(62px,1fr) 78px}.cat-row-acts .btn{padding:4px 6px}}
 </style>
+<style>
+.ml-bar,.ml-dialog{font:13px/1.55 "Microsoft YaHei UI",system-ui,sans-serif}
+.ml-bar{margin:0 auto 14px;max-width:1180px;color:#f5f8fa;background:#122c48;padding:12px 16px;border-radius:12px;border-left:4px solid #d5ae65;flex:none;width:100%;box-sizing:border-box}
+.ml-bar>div:first-child{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.ml-bar b{font-size:14px;color:#f4d293;margin-right:auto}
+.ml-bar label{display:flex;align-items:center;gap:6px;cursor:pointer;color:white;margin:0}
+.ml-bar input{accent-color:#daae61;width:16px;height:16px}
+.ml-bar small{display:block;font-size:12px;color:#d1dce9;overflow-wrap:anywhere}
+.ml-bar button,.ml-dialog button{border-radius:7px;padding:5px 10px;border:1px solid #617892;color:inherit;background:transparent;cursor:pointer;font:inherit}
+.ml-bar button:hover{background:#2a4869}
+.ml-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:9px 0}
+.ml-links button{text-align:left}
+.ml-links span{display:block;color:#f1cf95;font-size:11px}
+.ml-dialog{max-width:min(490px,92vw);max-height:85vh;color:#142c43;background:#fff;border:1px solid #cad4de;border-radius:16px;margin:auto;padding:20px;box-sizing:border-box;box-shadow:0 22px 68px #071d3933}
+.ml-dialog::backdrop{background:#081c35a6}
+.ml-dialog h3{font-size:17px;margin:0 0 10px}
+.ml-dialog strong{color:#99430c;display:block;margin:10px 0}
+.ml-dialog pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:38vh;overflow:auto;padding:12px;background:#eef3f7;color:#102c46;border-radius:9px;font:inherit}
+.ml-dialog>div{display:flex;justify-content:flex-end;gap:12px;margin-top:12px}
+.ml-dialog button.ml-ok{background:#173858;color:white}
+.ml-dialog button[hidden]{display:none}
+.brand-logo,.brand-icon{background:#122c48!important;color:#efce91!important;border-radius:10px!important}
+.brand-title{letter-spacing:-.25px;white-space:normal!important;line-height:1.3!important}
+.brand-logo svg,.brand-icon svg{width:100%;height:100%}
+@media(max-width:500px){.ml-bar{padding:10px 12px}.ml-links{grid-template-columns:repeat(2,minmax(0,1fr))}.ml-links button{font-size:12px;padding:5px}.brand-title{font-size:14px!important}}
+</style>
 </head>
 <body>
 <div class="shell">
   <header class="header">
     <div class="header-top">
       <div class="brand">
-        <div class="brand-logo">/⚡</div>
+        <div class="brand-logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#122c48"/><g fill="none" stroke="#f3ce87" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 23V11l12 7a24 24 0 0 1 14 0l12-7v12"/><path d="M32 22v29m-10 0h20M12 28h40M18 28l-8 14h16zm28 0-8 14h16z"/></g></svg></div>
         <div style="display:flex; align-items:center; gap:6px; min-width:0;">
           <div>
-            <h1 class="brand-title">快捷指令台</h1>
-            <p class="brand-sub">共享库 0.3 · 点击标题预览，闪电直接执行</p>
+            <h1 class="brand-title">MaomaoLaw · 法律工作台</h1>
+            <p class="brand-sub">九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。</p>
           </div>
           <span class="status-dot-wrap" title="连接状态"><span class="status-dot" id="statusDot"></span></span>
         </div>
@@ -1132,6 +1158,7 @@
   </header>
 
   <main class="main">
+<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="mlErase" type="button">清空最近使用</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
     <div class="container">
       <div class="tip-banner hidden" id="globalHintBanner">
         <div>
@@ -1304,6 +1331,84 @@
 <div class="toast" id="toast"></div>
 
 <script type="module">
+// No payload is sent to a tool for this check.
+function mlSignals(text) {
+  const patterns = [
+    ['手机号', /(?:^|\D)1[3-9](?:[ -]?\d){9}(?!\d)/],
+    ['证件号', /(?:^|\D)\d{17}[\dXx](?!\d)/],
+    ['邮箱', /[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}/],
+    ['长账号', /\d{16,19}/],
+    ['访问凭据', /(?:Bearer\s+\S{8,}|(?:sk-|ghp_|github_pat_)[\w-]{12,}|(?:password|密码|api[_ -]?key)\s*[:=：]\s*\S+)/i],
+    ['案号', /[（(]\d{4}[）)][^\n]{1,24}号/]
+  ];
+  return patterns.filter(([,r])=>r.test(text)).map(([label])=>label);
+}
+function mlCheck(text, target, note, scan=true) {
+  const hits=scan ? mlSignals(text) : [];
+  const block=hits.length && document.getElementById('mlStrict').checked;
+  const dialog=document.createElement('dialog');
+  dialog.className='ml-dialog';
+  dialog.innerHTML='<h3></h3><p></p><strong></strong><pre></pre><div><button>返回</button><button class="ml-ok">确认继续</button></div>';
+  dialog.querySelector('h3').textContent=target;
+  dialog.querySelector('p').textContent=note;
+  dialog.querySelector('strong').textContent=hits.length ?
+    '疑似'+hits.join('、')+(block?'。保密模式已拦截，请先脱敏。':'。请确认有权披露。') :
+    (scan?'规则无法识别所有姓名、单位或隐私，请人工复核。':'');
+  dialog.querySelector('pre').textContent=text;
+  const ok=dialog.querySelector('.ml-ok');
+  ok.hidden=!!block;
+  document.body.append(dialog);
+  return new Promise(resolve=>{
+    dialog.onclose=()=>{const allow=dialog.returnValue==='allow'&&!block;dialog.remove();resolve(allow)};
+    dialog.querySelector('button').onclick=()=>dialog.close('back');
+    ok.onclick=()=>dialog.close('allow');
+    dialog.showModal();
+  });
+}
+
+
+function mlShare(text,copy=false) {
+  return mlCheck(text,copy?'复制至系统剪贴板':'提交至宿主应用',
+    copy?'剪贴板可能与其他设备同步。':'下方是完整文本。宿主可能把文本发送给模型。费用和附件由宿主管理，插件无法检查附件。');
+}
+function mlFields() {
+  if(state.runTarget.id==='ml:contract:1'){
+    const box=document.createElement('fieldset');
+    box.style.cssText='display:flex;gap:12px;flex-wrap:wrap;padding:10px;border:1px solid #b1bfcd;border-radius:8px';
+    for(const value of ['风险分级','核对依据','替换措辞','谈判建议']){
+      const label=document.createElement('label'),input=document.createElement('input');
+      input.type='checkbox';input.className='ml-output';input.value=value;input.checked=true;
+      input.onchange=syncRunPreview;label.append(input,' '+value);box.append(label)
+    }
+    document.getElementById('rmVarsWrap').append(box)
+  }
+  const choices={'审查立场':['甲方','乙方','双方中立'],'合同类型':['买卖合同','服务合同','租赁合同','技术合同','其他'],'风险偏好':['审慎','均衡','灵活']};
+  document.querySelectorAll('#rmVarsWrap .rm-var-input').forEach(input=>{
+    const field=state.runVars[Number(input.dataset.vidx)];
+    const options=Object.hasOwn(choices,field.name)?choices[field.name]:null;
+    if(!options&&field.name!=='脱敏材料')return;
+    const el=document.createElement(options?'select':'textarea');
+    el.className=input.className;
+    el.dataset.vidx=input.dataset.vidx;
+    el.setAttribute('aria-label',field.name);
+    if(options)options.forEach(v=>el.add(new Option(v,v)));
+    else {el.rows=4;el.placeholder='仅填脱敏摘要，也可以在宿主中另附材料';}
+    el.value=field.defVal;
+    input.replaceWith(el);
+  });
+}
+document.getElementById('mlErase').onclick=async()=>{
+  if(!await mlCheck('仅清除本机共享指令库的最近使用列表。不会删除宿主聊天、备份或收藏。','清空最近使用','本操作无法撤销。',false))return;
+  try{
+    const res=await callTool('cmd_clear_recent',{});
+    state.recent=res.recent;
+    if(typeof usage!=='undefined')usage.clear();
+    renderRecentBar();renderGrid();showToast('已清空最近使用','ok');
+  }catch(err){showToast(err.message,'err')}
+};
+
+
+
 const calls=new Map();let seq=0,serial=Promise.resolve(),busy=false
 const usage=new Map()
 function post(obj){parent.postMessage({jsonrpc:'2.0',...obj},'*')}
@@ -1447,7 +1552,73 @@ function renderTemplate(tpl, valuesMap) {
 }
 
 function getCategories() {
-  return state.categories && state.categories.length ? state.categories : DEFAULT_CATS;
+  const all=[
+  {
+    "id": "contract",
+    "label": "合同审查",
+    "short": "合同",
+    "color": "legal",
+    "icon": "§"
+  },
+  {
+    "id": "law",
+    "label": "法律检索",
+    "short": "检索",
+    "color": "teal",
+    "icon": "¶"
+  },
+  {
+    "id": "write",
+    "label": "法律文书",
+    "short": "文书",
+    "color": "legal",
+    "icon": "✎"
+  },
+  {
+    "id": "evidence",
+    "label": "证据管理",
+    "short": "证据",
+    "color": "teal",
+    "icon": "▤"
+  },
+  {
+    "id": "diligence",
+    "label": "企业尽调",
+    "short": "尽调",
+    "color": "legal",
+    "icon": "◈"
+  },
+  {
+    "id": "cite",
+    "label": "学术研究",
+    "short": "研究",
+    "color": "teal",
+    "icon": "✦"
+  },
+  {
+    "id": "calc",
+    "label": "法律计算",
+    "short": "计算",
+    "color": "legal",
+    "icon": "∑"
+  },
+  {
+    "id": "verify",
+    "label": "法律核验",
+    "short": "核验",
+    "color": "teal",
+    "icon": "✓"
+  },
+  {
+    "id": "privacy",
+    "label": "隐私保护",
+    "short": "保密",
+    "color": "legal",
+    "icon": "◇"
+  }
+];
+  const stored=state.categories||[];
+  return [...all.map(c=>stored.find(x=>x.id===c.id)||c),...stored.filter(x=>!all.some(c=>c.id===x.id))];
 }
 
 function getCategoryColor(groupId) {
@@ -1511,6 +1682,7 @@ async function deliver(item,text,send){
  if(!text.trim()||busy||item.exclusive||!(send?canDirectMessage():canAttachContext()))return false
  busy=true
  try{
+ if(!await mlShare(text))return false;
  await call('ui/message',{role:'user',content:[{type:'text',text:text.trim()}],_meta:{'openai/message':{target:'active',send}}})
  showToast(send?'已提交到当前对话':'已填入当前草稿','ok')
  recordUsage(item);return true
@@ -1520,6 +1692,7 @@ async function deliver(item,text,send){
 function execSendToCurrentChat(item,text){return deliver(item,text,true)}
 function execAttachToComposer(item,text){return deliver(item,text,false)}
 async function execCopyText(item,text){
+ if(!await mlShare(text,true))return false;
  try{await navigator.clipboard.writeText(text);showToast('已复制','ok');return true}
  catch{if(!state.runTarget)openRunModal(item);$('rmPreview').select();showToast('请按 Ctrl+C 复制选中文字');return false}
 }
@@ -1745,7 +1918,7 @@ function renderCardHtml(item, favSet, direct, compact, canAttach) {
 
   let primaryBtn = "";
   if (direct) {
-    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">${vars.length ? '⚡ 填参发送' : '⚡ 直接发送'}</button>`;
+    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">${vars.length ? '填写模板' : '检查并发送'}</button>`;
   } else if (state.canCreateConversation) {
     primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">🚀 调用指令</button>`;
   } else {
@@ -1862,7 +2035,11 @@ function syncRunPreview() {
     const inp = document.querySelector(`.rm-var-input[data-vidx="${idx}"]`);
     vals[v.name] = inp ? inp.value : v.defVal;
   });
-  const rendered = renderTemplate(state.runTarget.template, vals);
+  let rendered = renderTemplate(state.runTarget.template, vals);
+  if(state.runTarget.id==='ml:contract:1'){
+    const parts=[...document.querySelectorAll('.ml-output:checked')].map(el=>el.value);
+    rendered+='\n本次输出栏目（优先按此清单）为 '+(parts.join('、')||'问题摘要')+'。'
+  }
   $("rmPreview").value = rendered;
   $("rmCharCount").textContent = `${rendered.length} 字`;
 }
@@ -1905,6 +2082,7 @@ function openRunModal(item) {
         <input class="text-input rm-var-input" data-vidx="${idx}" value="${esc(v.defVal)}" placeholder="输入 ${esc(v.name)}（可留空或保留默认）" />
       </div>
     `).join("");
+    mlFields();
     varsWrap.querySelectorAll(".rm-var-input").forEach((inp) => {
       inp.oninput = syncRunPreview;
     });
@@ -1938,7 +2116,7 @@ function openRunModal(item) {
       ${canNew ? `<button class="btn btn-sm" id="rmBtnNewConv" type="button">🚀 发起新对话</button>` : ""}
       ${canAttach ? `<button class="btn btn-sm btn-teal" id="rmBtnAttach" type="button">📎 填入草稿</button>` : ""}
       ${direct
-        ? `<button class="btn btn-sm btn-primary" id="rmBtnSend" type="button" title="快捷键 Ctrl+Enter">⚡ 直接发送</button>`
+        ? `<button class="btn btn-sm btn-primary" id="rmBtnSend" type="button" title="快捷键 Ctrl+Enter">检查并发送</button>`
         : (canNew
             ? `<button class="btn btn-sm btn-primary" id="rmBtnStartMain" type="button" title="快捷键 Ctrl+Enter">🚀 新建对话执行</button>`
             : `<button class="btn btn-sm btn-primary" id="rmBtnCopyMain" type="button" title="快捷键 Ctrl+Enter">📋 一键复制</button>`)}
@@ -1983,6 +2161,7 @@ function openRunModal(item) {
   // 在单行参数框按 Enter 直接执行主操作
   varsWrap.querySelectorAll(".rm-var-input").forEach((inp) => {
     inp.onkeydown = (e) => {
+      if(inp.tagName==="TEXTAREA"||inp.tagName==="SELECT")return;
       if (e.key === "Enter" && !e.isComposing && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         $("rmPreview").focus();
@@ -2501,7 +2680,7 @@ menu.forEach(([icon,title,desc,label,choices,make],idx)=>{
 const theme=matchMedia('(prefers-color-scheme:dark)')
 theme.onchange=()=>document.documentElement.dataset.theme=theme.matches?'dark':'light';theme.onchange()
 try{
- const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.3.0'},appCapabilities:{},protocolVersion:'2026-01-26'})
+ const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.2.0'},appCapabilities:{},protocolVersion:'2026-01-26'})
  state.hostCaps=r.hostCapabilities||{}
  post({method:'ui/notifications/initialized',params:{}})
  updateSurfaceIndicator()
