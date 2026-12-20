@@ -1,10 +1,20 @@
-# MaomaoLaw · Legal Workbench
+# LexForge · Legal Workbench
 
 Choose from 54 editable prompts across nine practice areas. Contract review supports role, risk and output options. The prompts request sources and distinguish assumptions from evidence. They cannot independently verify citations or calculate legal deadlines. Recent activity can be cleared locally.
 
 The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
 
-![Demo with simulated host](docs/preview.png)
+![LexForge Overview](docs/preview.png)
+
+*Codex interface in a simulated host with public catalog entries or fictional examples. Click an image to enlarge.*
+
+| **Set review options** | **Verification templates** |
+|:--|:--|
+| ![Set review options](docs/contract.png) | ![Verification templates](docs/verify.png) |
+
+| **Create a reusable template** | **Check sensitive text** |
+|:--|:--|
+| ![Create a reusable template](docs/custom.png) | ![Check sensitive text](docs/privacy.png) |
 
 Find and customize Chinese prompts in Codex or Antigravity. Both hosts share local templates. Optional Antigravity title rewriting reads local transcripts and can reveal topics in the sidebar.
 

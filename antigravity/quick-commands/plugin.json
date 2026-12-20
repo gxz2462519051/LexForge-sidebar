@@ -1,11 +1,11 @@
 {
   "name": "quick-commands",
-  "displayName": "MaomaoLaw · 法律工作台",
+  "displayName": "LexForge · 法律工作台",
   "description": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [
-    "打开MaomaoLaw · 法律工作台",
+    "打开LexForge · 法律工作台",
     "用合同深度审查模板预览风险清单"
   ]
 }

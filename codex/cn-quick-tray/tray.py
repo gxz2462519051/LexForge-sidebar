@@ -6,14 +6,14 @@ sys.path.insert(0,str(root))
 import library
 icon='data:image/svg+xml;base64,'+base64.b64encode((root/'tray.svg').read_bytes()).decode()
 icons=[dict(src=icon,mimeType='image/svg+xml')]
-title='MaomaoLaw · 法律工作台'
+title='LexForge · 法律工作台'
 uri='ui://cn-quick-tray/tray-v31.html'
 mime='text/html;profile=mcp-app'
 meta={'ui':{'resourceUri':uri,'visibility':['app']},'openai/ui':{'entrypoints':[{'type':'thread'}]}}
 tool=dict(name='quick_tray',title=title,icons=icons,description='在本次会话打开共享快捷指令与本机技能',inputSchema=dict(type='object',properties={},additionalProperties=False),annotations=dict(readOnlyHint=True,openWorldHint=False),_meta=meta)
 manage=dict(name="tray_library",title="本地指令库",description="按用户操作加载和更新本地共享指令库",inputSchema=dict(type="object",properties={k:dict(type="string") for k in ("op","rev","payload")},required=["op"],additionalProperties=False),_meta={"ui":{"visibility":["app"]}})
 def handle(m,a):
-    if m=='initialize':return dict(protocolVersion=a.get('protocolVersion','2025-06-18'),capabilities=dict(resources={},tools={}),serverInfo=dict(name='cn-quick-tray',title=title,version='0.2.0',icons=icons))
+    if m=='initialize':return dict(protocolVersion=a.get('protocolVersion','2025-06-18'),capabilities=dict(resources={},tools={}),serverInfo=dict(name='cn-quick-tray',title=title,version='0.2.1',icons=icons))
     if m=='tools/list':return dict(tools=[tool,manage])
     if m=='tools/call' and a.get('name')=='quick_tray' and not a.get('arguments'):
         return dict(content=[dict(type='text',text=title)],structuredContent={'ready':True})

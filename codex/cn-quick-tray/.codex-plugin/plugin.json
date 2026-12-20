@@ -1,13 +1,13 @@
 {
   "name": "cn-quick-tray",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "MaomaoLaw · 法律工作台",
+    "displayName": "LexForge · 法律工作台",
     "shortDescription": "法律工作台",
     "longDescription": "九类法律任务、54 个可编辑模板，支持合同审查表单和发送前隐私检查。",
-    "developerName": "MaomaoLaw",
+    "developerName": "LexForge",
     "category": "Productivity",
     "brandColor": "#153858",
     "logo": "./tray.svg",

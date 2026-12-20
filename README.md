@@ -1,12 +1,20 @@
-# MaomaoLaw · 法律工作台
+# LexForge · 法律工作台
 
-[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.2.0 预览版
+[English](README_EN.md) · Windows · Codex / Antigravity · MIT · v0.2.1 预览版
 
 从合同条款到证据目录，选择一项任务，填写脱敏材料，检查完整指令，再交给当前会话。
 
-![法律工作台界面演示](docs/preview.png)
+![LexForge 法律工作台与常用指令](docs/preview.png)
 
-*在模拟宿主中运行 Codex 面板，使用公开目录或虚构材料。*
+*Codex 面板在模拟宿主中运行，使用公开目录或虚构示例。点击图片可查看大图。*
+
+| **填写合同审查表单** | **查看核验模板** |
+|:--|:--|
+| ![填写合同审查表单](docs/contract.png) | ![查看核验模板](docs/verify.png) |
+
+| **创建带变量的自定义指令** | **发送前检查敏感文本** |
+|:--|:--|
+| ![创建带变量的自定义指令](docs/custom.png) | ![发送前检查敏感文本](docs/privacy.png) |
 
 ### 从一个虚构合同开始
 
@@ -60,4 +68,4 @@ Antigravity 安装时从 npm 下载并校验 [MCP Apps SDK 2.2.0](https://www.np
 [安全报告](SECURITY.md) · [贡献指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
 
 
-从 v0.1.0 升级前请先备份。沿用旧版的内部标识和数据目录以兼容已有配置。使用原安装包的卸载脚本停用旧版后，再运行本版安装脚本。
+从旧版升级前请先备份。沿用旧版的内部标识和数据目录以兼容已有配置。使用原安装包的卸载脚本停用旧版后，再运行本版安装脚本。

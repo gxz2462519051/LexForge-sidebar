@@ -1,7 +1,7 @@
-"""Antigravity MaomaoLaw · 法律工作台（MCP App）后端服务。
+"""Antigravity LexForge · 法律工作台（MCP App）后端服务。
 
 提供：
-1. 左侧边栏全屏入口（global）与右侧辅助面板入口（aux_pane）的「MaomaoLaw · 法律工作台」交互 UI；
+1. 左侧边栏全屏入口（global）与右侧辅助面板入口（aux_pane）的「LexForge · 法律工作台」交互 UI；
 2. 按实质用处组织的预设指令模板 + 自动发现并全量中文汉化的本机/插件/内置技能；
 3. 完整可视化自定义管理：自由增删改与排序分类、隐藏/恢复任意指令、一键隐藏开发文档、任意指令改归属分类、JSON 导入导出备份；
 4. 线程安全的本地持久化与 Windows 原生原子写入、mtime 热加载；
@@ -640,7 +640,7 @@ def _build_app_html() -> str:
 @mcp.resource(
     APP_URI,
     name="quick_commands_app",
-    title="MaomaoLaw · 法律工作台界面",
+    title="LexForge · 法律工作台界面",
     description="Antigravity 按实质功能分类的全中文快捷指令与外部 AI 调度中心",
     mime_type="text/html;profile=mcp-app",
     meta={"ui": {"prefersBorder": False}},
@@ -656,14 +656,14 @@ def get_ui() -> str:
 
 @mcp.tool(
     name="open_command_dock",
-    title="MaomaoLaw · 法律工作台",
-    description="打开「MaomaoLaw · 法律工作台」面板，可视化搜索、收藏、隐藏、自定义分类并一键调用高频中文指令。",
+    title="LexForge · 法律工作台",
+    description="打开「LexForge · 法律工作台」面板，可视化搜索、收藏、隐藏、自定义分类并一键调用高频中文指令。",
     meta={
         "ui": {"resourceUri": APP_URI},
         "com.google.antigravity/ui": {
             "entrypoints": [
-                {"type": "global", "title": "MaomaoLaw · 法律工作台"},
-                {"type": "aux_pane", "title": "MaomaoLaw · 法律工作台"},
+                {"type": "global", "title": "LexForge · 法律工作台"},
+                {"type": "aux_pane", "title": "LexForge · 法律工作台"},
             ]
         },
     },
@@ -675,7 +675,7 @@ async def open_command_dock(tab: str = "all", query: str = "") -> CallToolResult
     payload["initial_tab"] = norm_tab if norm_tab in valid_tabs else "all"
     payload["initial_query"] = query or ""
     total = len(payload["presets"]) + len(payload["skills"]) + len(payload["custom"])
-    summary = f"已打开「MaomaoLaw · 法律工作台」，共聚合 {total} 条中文指令（含 {len(payload['categories'])} 个实质功能分类，已启用可视化管理）。"
+    summary = f"已打开「LexForge · 法律工作台」，共聚合 {total} 条中文指令（含 {len(payload['categories'])} 个实质功能分类，已启用可视化管理）。"
     return CallToolResult(
         content=[TextContent(type="text", text=summary)],
         structured_content=payload,
@@ -691,7 +691,7 @@ async def open_command_dock(tab: str = "all", query: str = "") -> CallToolResult
 async def cmd_load_state(force: bool = True) -> CallToolResult:
     payload = _build_full_payload(force_skills=force)
     return CallToolResult(
-        content=[TextContent(type="text", text="已刷新MaomaoLaw · 法律工作台数据。")],
+        content=[TextContent(type="text", text="已刷新LexForge · 法律工作台数据。")],
         structured_content=payload,
     )
 
@@ -1118,7 +1118,7 @@ async def cmd_start_conversation(prompt: str, title: str = "") -> CallToolResult
     addr = os.environ.get("ANTIGRAVITY_LS_ADDRESS")
     csrf = os.environ.get("ANTIGRAVITY_CSRF_TOKEN")
     if not addr or not csrf:
-        err = "当前视图未获取到本地对话服务凭证，请点击「复制指令」或从右侧辅助面板「+ → MaomaoLaw · 法律工作台」一键直发当前对话。"
+        err = "当前视图未获取到本地对话服务凭证，请点击「复制指令」或从右侧辅助面板「+ → LexForge · 法律工作台」一键直发当前对话。"
         return CallToolResult(
             content=[TextContent(type="text", text=err)],
             structured_content={"ok": False, "error": err},
@@ -1171,7 +1171,7 @@ def _warmup_background() -> None:
 
 def main() -> None:
     global _DATA_DIR
-    parser = argparse.ArgumentParser(description="Antigravity MaomaoLaw · 法律工作台 MCP Server")
+    parser = argparse.ArgumentParser(description="Antigravity LexForge · 法律工作台 MCP Server")
     parser.add_argument("--data-dir", default=str(PLUGIN_ROOT / "data"))
     parsed, _ = parser.parse_known_args()
     _DATA_DIR = Path(parsed.data_dir)
