@@ -1,6 +1,8 @@
 ![LexForge · Legal Workbench](docs/cover-en.png)
 
-**[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0)**　·　[Install](#install)　·　[54 Chinese templates](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
+Windows beta · Exit the host and back up first. Open Setup.cmd with PowerShell 7 installed or use ./install.ps1 Codex -Check and -Upgrade separately. Settings are local per host. Screenshots may show the previous version. Desktop host verification pending.
+
+**v0.5.0-beta.1**　·　[Install](#install)　·　[54 Chinese templates](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
 > **Read-only MCP tested** · WorkBuddy 5.13.1 (bundled CLI 2.185.0) and DeepSeek Harness 0.3.0-rc.4 (headless)
 >
@@ -16,14 +18,14 @@ The [Chinese template library](docs/catalog.md) covers nine practice areas, incl
 
 ## Install
 
-Download the [Windows preview](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0), extract it and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
+Extract this beta and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
 
 | Host | Command |
 |---|---|
 | Codex | `./install.ps1 Codex` |
 | Antigravity | `./install.ps1 Antigravity` |
 
-Back up before upgrading. Run `./uninstall.ps1` with the same target using the previous package. User data is retained locally. Never share backups.
+Back up before upgrading. Use -Upgrade for managed installations. User data is retained locally. Never share backups.
 
 ## Gallery
 
@@ -41,11 +43,13 @@ Screenshots use simulated hosts and public or fictional examples.
 <details>
 <summary>Configure the shortcuts</summary>
 
-Select three shortcuts in 快捷设置. Storage of shortcut IDs depends on the host.
+Select three shortcuts in 工作台设置. Each host stores shortcut IDs separately and tries to import previous browser preferences on first use.
 
 | Quick review | Settings |
 |:--:|:--:|
 | ![Quick review](docs/quick.png) | ![Settings](docs/pins.png) |
+
+![Inline form](docs/inline.png)
 
 </details>
 
@@ -78,7 +82,7 @@ The local worksheet groups citations by line. Verification is manual. Closing cl
 
 ## Privacy and limitations
 
-The optional Antigravity title hook (`./install.ps1 Titles`) reads conversations and may expose topics. Both hosts share local templates. Use redacted examples. Pattern checks can miss sensitive information and do not cover attachments or later host actions. See [security](SECURITY.md) and [dependencies](README.md#第三方组件).
+Both hosts share local templates. Use redacted examples. Pattern checks can miss sensitive information and do not cover attachments or later host actions. See [security](SECURITY.md) and [dependencies](README.md#第三方组件).
 
 [MIT](LICENSE) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 

@@ -497,11 +497,27 @@ def _can_create_conversation() -> bool:
     return bool(os.environ.get("ANTIGRAVITY_LS_ADDRESS") and os.environ.get("ANTIGRAVITY_CSRF_TOKEN"))
 
 
+def _search_keys(items):
+    table = _spellings()
+    for item in items:
+        words = [table.get(c, c.lower()) for c in item["title"] if c.isalnum()]
+        item["keys"] = " ".join(("".join(words), "".join(w[:1] for w in words)))
+    return items
+
+
+from functools import lru_cache
+
+
+@lru_cache(maxsize=1)
+def _spellings():
+    return json.loads((SERVER_DIR / "pinyin.json").read_text("utf8"))
+
+
 def _build_full_payload(force_skills: bool = False) -> dict[str, Any]:
     store = _load_store()
-    presets = _load_presets()
-    skills = _scan_local_skills(force=force_skills)
-    customs = store.get("custom") or []
+    presets = _search_keys(_load_presets())
+    skills = _search_keys([dict(x) for x in _scan_local_skills(force=force_skills)])
+    customs = _search_keys([dict(x) for x in store.get("custom") or []])
     return {
         "ok": True,
         "presets": presets,
@@ -1051,12 +1067,12 @@ async def cmd_import_backup(backup_json: str, mode: str = "merge") -> CallToolRe
 
 
 @mcp.tool(name="cmd_clear_recent", title="清空最近使用", meta={"ui":{"visibility":["app"]}})
-async def cmd_clear_recent() -> CallToolResult:
+async def cmd_clear_recent(cmd_id: str = "") -> CallToolResult:
     store = _load_store()
-    store["recent"] = []
+    store["recent"] = [r for r in store["recent"] if r.get("id") != cmd_id] if cmd_id else []
     _save_store(store)
-    return CallToolResult(content=[TextContent(type="text",text="最近使用已清空")],
-        structured_content={"ok":True,"recent":[],"store_rev":store["store_rev"]})
+    return CallToolResult(content=[TextContent(type="text",text="最近使用已更新")],
+        structured_content={"ok":True,"recent":store["recent"],"store_rev":store["store_rev"]})
 
 
 @mcp.tool(
@@ -1167,6 +1183,14 @@ def _warmup_background() -> None:
         _build_base_html_template()
     except Exception:
         pass
+
+
+@mcp.tool(name="lex_preferences", title="界面偏好", meta={"ui":{"visibility":["app"]}})
+async def lex_preferences(payload: str = "") -> CallToolResult:
+    from lexprefs import preferences
+    result = preferences('Antigravity', payload)
+    return CallToolResult(content=[TextContent(type='text',text=result.get('error','完成'))],
+                          structured_content=result)
 
 
 def main() -> None:

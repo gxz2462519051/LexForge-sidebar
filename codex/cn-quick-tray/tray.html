@@ -1221,12 +1221,28 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
  .header .status-dot-wrap{flex:none}
  #cmdGrid .row-title{overflow-wrap:anywhere}
 }
+</style><style>
+#lfPins{max-height:90vh;overflow:auto}
+#lfPins details,#lfPins h4{margin:12px 0}
+#lfOrder>div{display:flex;align-items:center;padding:4px 0;gap:4px}
+#lfOrder span{flex:1;overflow-wrap:anywhere}
+#lfOrder button,#lfInline textarea,#lfInline input{border:1px solid var(--border-primary);background:var(--bg-primary);color:inherit;padding:6px 10px;border-radius:6px}
+#lfInline{background:var(--lf-soft);padding:10px;display:grid;gap:8px}
+#lfInline textarea,#lfInline input{width:100%;display:block}
+#cmdGrid .lfSelected{outline:2px solid var(--lf-ink);outline-offset:-2px}
+#lfStatus{padding:5px;color:var(--lf-gold);font-size:12px}
+#recentBar button[data-forget]{margin-left:-7px}
 </style></head>
 <body>
 <dialog id="lfPins" aria-labelledby="lfPinsTitle"><form method="dialog">
-<h3 id="lfPinsTitle">自定义快捷入口</h3>
+<h3 id="lfPinsTitle">工作台设置</h3>
+<label>打开时显示<select id="lfStart"><option value="all">全部</option><option value="favorites">常用</option><option value="custom">我的</option><option value="skills">技能</option></select></label>
+<label>显示密度<select id="lfDensity"><option value="auto">跟随侧栏宽度</option><option value="compact">紧凑</option><option value="detail">详细</option></select></label>
+<label><input type="checkbox" id="lfRecent"> 显示并记录最近使用（关闭后保留旧记录）</label>
+<details><summary>常用排序 · 拖动或点箭头立即保存</summary><section id="lfOrder"></section></details>
+<h4>快捷入口</h4>
 <label>左侧<select></select></label><label>中间<select></select></label><label>右侧<select></select></label>
-<div><button type="button" class="btn" id="lfReset">恢复默认</button><button class="btn" value="cancel">取消</button><button class="btn btn-primary" value="save">保存</button></div>
+<div><button type="button" class="btn" id="lfReset">重置入口</button><button class="btn" value="cancel">取消</button><button class="btn btn-primary" value="save">保存</button></div>
 </form></dialog>
 <div class="shell">
   <header class="header">
@@ -1272,12 +1288,12 @@ dialog.lex-cite{width:min(700px,94vw);max-width:94vw;max-height:90vh;overflow:au
         <button class="btn btn-sm btn-ghost" id="btnDismissHint" type="button">知道了</button>
       </div>
 
-      <div id="fast"></div><div class="recent-bar" id="recentBar" style="display:none;"></div>
+      <div role="status" id="lfStatus" hidden></div><div id="fast"></div><div class="recent-bar" id="recentBar" style="display:none;"></div>
       <div class="sub-bar" id="subFilterBar" style="display:none;"></div>
       <div class="grid" id="cmdGrid"></div>
     </div>
   </main>
-<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="lexCite" type="button">引文清单</button><button id="mlErase" type="button">清空最近</button><button id="lfConfigure" type="button">快捷设置</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
+<section class="ml-bar"><div><b>核验提示已内置 · 9 类 54 项</b><label><input type="checkbox" checked id="mlStrict">保密模式</label><button id="lexCite" type="button">引文清单</button><button id="mlErase" type="button">清空最近</button><button id="lfConfigure" type="button">设置</button></div><small>仅填脱敏材料。发送前检查常见敏感格式，引用和金额仍需人工核实。</small></section>
 </div>
 
 <!-- 填参 / 预览与执行弹窗 -->
@@ -1856,7 +1872,7 @@ function syncCategorySelects(targetId = null, selectedVal = "") {
 function canDirectMessage(){return !!state.hostCaps?.message?.text}
 function canAttachContext(){return canDirectMessage()&&!!state.hostCaps.experimental?.['openai/message']}
 async function recordUsage(item){
- if(item.shortcut)return
+ if(item.shortcut||lfPrefs.recent===false)return
  usage.set(item.id,(usage.get(item.id)||0)+1)
  try{
  const r=await callTool('cmd_record_usage',{cmd_id:item.id,title:item.title,preview:''})
@@ -1970,7 +1986,7 @@ function updateCounts() {
 
 function renderRecentBar() {
   const bar = $("recentBar");
-  if (!state.recent.length) {
+  if (lfPrefs.recent===false||!state.recent.length) {
     bar.style.display = "none";
     return;
   }
@@ -1988,7 +2004,7 @@ function renderRecentBar() {
     valid
       .map(
         ({ item }) =>
-          `<button class="recent-pill" data-recent-id="${esc(item.id)}" type="button">${esc(item.title)}</button>`
+          `<button class="recent-pill" data-recent-id="${esc(item.id)}" type="button">${esc(item.title)}</button><button data-forget="${esc(item.id)}" aria-label="移除最近记录 ${esc(item.title)}" title="移除记录">×</button>`
       )
       .join("");
 }
@@ -2016,7 +2032,14 @@ function getCategoryBaseItems() {
   });
 
   // 优先级排序：置顶收藏 > 常用实战模板/自定义 > 底层技能 > 纯开发文档沉底
+  const priority=new Map((lfPrefs.order||[]).map((id,i)=>[id,i]))
   list.sort((a, b) => {
+    const rank=lfRank(a,q)-lfRank(b,q)
+    if(rank)return rank
+    if(favSet.has(a.id)&&favSet.has(b.id)){
+      const delta=(priority.get(a.id)??Infinity)-(priority.get(b.id)??Infinity)
+      if(delta)return delta
+    }
     const fa = favSet.has(a.id) ? 0 : 1;
     const fb = favSet.has(b.id) ? 0 : 1;
     if (fa !== fb) return fa - fb;
@@ -2093,7 +2116,7 @@ function renderCardHtml(item, favSet, direct, compact, canAttach) {
           <button class="row-act-btn fav ${isFav ? 'active' : ''}" data-act="fav" data-id="${esc(item.id)}" type="button" title="${isFav ? '取消收藏' : '置顶收藏'}">${isFav ? '★' : '☆'}</button>
           ${canAttach ? `<button class="row-act-btn attach" data-act="attach" data-id="${esc(item.id)}" type="button" title="填入草稿">↳</button>` : ""}
           <button class="row-act-btn" data-act="${item.is_custom ? 'edit' : 'preview'}" data-id="${esc(item.id)}" type="button" title="${item.is_custom ? '编辑自定义指令' : '预览 / 换分类 / 隐藏 / 另存为模板'}">${item.is_custom ? '✎' : '⋯'}</button>
-          <button class="row-act-btn send" data-act="preview" data-id="${esc(item.id)}" type="button" title="${sendTitle}">${item.exclusive?"查看":vars.length?"填参":"预览"}</button>
+          <button class="row-act-btn send" data-act="inline" data-id="${esc(item.id)}" type="button" title="${sendTitle}">${item.exclusive?"查看":vars.length?"填参":"预览"}</button>
         </div>
       </article>
     `;
@@ -2101,11 +2124,11 @@ function renderCardHtml(item, favSet, direct, compact, canAttach) {
 
   let primaryBtn = "";
   if (direct) {
-    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">${vars.length ? '填写模板' : '检查并发送'}</button>`;
+    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="inline" data-id="${esc(item.id)}" type="button">${vars.length ? '填写模板' : '检查并发送'}</button>`;
   } else if (state.canCreateConversation) {
-    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">🚀 调用指令</button>`;
+    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="inline" data-id="${esc(item.id)}" type="button">🚀 调用指令</button>`;
   } else {
-    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="run" data-id="${esc(item.id)}" type="button">${vars.length ? '📋 填参复制' : '📋 复制调用'}</button>`;
+    primaryBtn = `<button class="btn btn-sm btn-primary" data-act="inline" data-id="${esc(item.id)}" type="button">${vars.length ? '📋 填参复制' : '📋 复制调用'}</button>`;
   }
 
   if(item.exclusive)primaryBtn=`<button class="btn btn-sm" data-act="preview" data-id="${esc(item.id)}">查看</button>`;
@@ -2172,6 +2195,7 @@ function handleQuickInvoke(item) {
 }
 
 function renderGrid() {
+  lfIndex=-1
   document.querySelector('.main').classList.toggle('filtered',!!state.query.trim()||state.activeTab!=='all')
   renderFast()
   updateCounts();
@@ -2640,6 +2664,7 @@ function bindEvents() {
     if (!item) return;
 
     if(item.exclusive&&["attach","run"].includes(act))return openRunModal(item);
+    if(act==="inline")return lfInline(item,btn)
     if (act === "fav") {
       try {
         const res = await callTool("cmd_toggle_favorite", { cmd_id: id });
@@ -2687,6 +2712,7 @@ function bindEvents() {
 
   $("btnToggleDensity").onclick = () => {
     state.compactMode = !isCompactView();
+    lfSave({density:state.compactMode?'compact':'detail'})
     renderGrid();
   };
   let resizeTimer = null;
@@ -2847,6 +2873,151 @@ function bindEvents() {
   $("editModal").onclick = (e) => { if (e.target === $("editModal")) closeEditModal(); };
 }
 
+// Persist only explicitly selected preferences. Never retry stale writes automatically.
+let lfRev=null,lfQueue=Promise.resolve(),lfDirty=false
+const lfPrefs={}
+async function lfRequest(payload=''){
+  const answer=await (await call('tools/call',{name:'lex_preferences',arguments:{payload}}))?.structuredContent
+  if(!answer?.ok||answer.version!==1)throw Error(answer?.error||'设置服务未连接')
+  return answer
+}
+async function lfLoad(){
+  try{
+    const result=await lfRequest()
+    if(lfDirty)return
+    lfRev=result.rev
+    Object.assign(lfPrefs,result.values)
+    lfRestore()
+    if(result.restored)lfNotice('已恢复上一份设置，请核对。')
+  }catch(e){lfNotice('仅本次有效 · '+e.message)}
+}
+function lfNotice(message){
+  const note=document.getElementById('lfStatus')
+  note.hidden=false;note.textContent=message
+}
+function lfSave(patch){
+  lfDirty=true
+  Object.assign(lfPrefs,patch)
+  const values=JSON.parse(JSON.stringify(patch))
+  lfQueue=lfQueue.then(async()=>{
+    if(lfRev===null){lfNotice('偏好未写入，请重新打开面板后重试。');return}
+    try{
+      const result=await lfRequest(JSON.stringify({rev:lfRev,values}))
+      lfRev=result.rev
+      document.getElementById('lfStatus').hidden=true
+    }catch(e){lfRev=null;lfNotice('未保存 · '+e.message)}
+  })
+}
+
+let lfIndex=-1
+function lfRestore(){
+  const p=lfPrefs
+  if(p.pins) pins=p.pins
+  else if(pins.length)lfSave({pins})
+  state.compactMode=p.density==='compact'?true:p.density==='detail'?false:null
+  if(!state.query&&state.activeTab==='all'&&p.start)state.activeTab=p.start
+  renderRecentBar()
+  renderGrid()
+}
+function lfRank(item,q){
+  if(!q)return 0
+  const title=item.title.toLowerCase()
+  return title===q?0:title.startsWith(q)?1:title.includes(q)?2:(item.keys||'').split(' ').includes(q)?3:4
+}
+function lfOrder(){
+  const ids=getAllItems().filter(i=>!i.exclusive&&state.favorites.includes(i.id)).map(i=>i.id)
+  return [...new Set([...(lfPrefs.order||[]).filter(id=>ids.includes(id)),...ids])]
+}
+function lfArrange(){
+  const box=$('lfOrder'),ids=lfOrder()
+  box.replaceChildren()
+  let dragged=''
+  const move=(from,to)=>{
+    if(from<0||to<0||to>=ids.length||from===to)return
+    ids.splice(to,0,ids.splice(from,1)[0])
+    lfSave({order:ids.slice(0,256)})
+    lfArrange();renderGrid()
+  }
+  ids.forEach((id,i)=>{
+    const row=document.createElement('div'),label=document.createElement('span')
+    label.textContent=getItemById(id).title
+    row.append(label);row.draggable=true
+    row.ondragstart=()=>{dragged=id}
+    row.ondragover=e=>e.preventDefault()
+    row.ondrop=e=>{e.preventDefault();move(ids.indexOf(dragged),i)}
+    for(const delta of [-1,1]){
+      const b=document.createElement('button')
+      b.type='button';b.textContent=delta<0?'↑':'↓'
+      b.title=delta<0?'上移':'下移';b.disabled=!ids[i+delta]
+      b.onclick=()=>move(i,i+delta);row.append(b)
+    }
+    box.append(row)
+  })
+  if(!ids.length)box.textContent='先点星号收藏指令'
+}
+function lfInline(item,btn){
+  const vars=extractTemplateVars(item.template)
+  if(item.exclusive||!vars.length||vars.length>2||vars.some(v=>['审查立场','合同类型','风险偏好'].includes(v.name)))return openRunModal(item)
+  const card=btn.closest('article')
+  if(!card)return openRunModal(item)
+  const prior=$('lfInline'),same=prior?.previousElementSibling===card
+  prior?.remove()
+  if(same)return
+  const form=document.createElement('form')
+  form.id='lfInline'
+  const controls=vars.map(v=>{
+    const label=document.createElement('label'),input=document.createElement(v.name==='脱敏材料'?'textarea':'input')
+    label.textContent=v.name;input.value=v.defVal;input.autocomplete='off'
+    label.append(input);form.append(label);return input
+  })
+  const next=document.createElement('button')
+  next.className='btn';next.textContent='预览完整指令'
+  form.append(next);card.after(form)
+  form.onsubmit=e=>{
+    e.preventDefault()
+    openRunModal(item)
+    controls.forEach((input,i)=>{
+      const field=$('rmVarsWrap').querySelector('[data-vidx="'+i+'"]')
+      if(field)field.value=input.value
+    })
+    syncRunPreview();form.remove()
+  }
+  controls[0].focus()
+}
+function lfShortcuts(e){
+  if(e.isComposing||document.querySelector('dialog[open],.modal-backdrop.open'))return
+  if(e.key==='Escape'&&$('lfInline')){$('lfInline').remove();$('searchInput').focus();return}
+  if(e.target!==$('searchInput'))return
+  if(e.key==='Escape'){$('btnClearSearch').click();return}
+  const cards=[...$('cmdGrid').querySelectorAll('article[data-id]')]
+  if(!cards.length)return
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault()
+    lfIndex=lfIndex<0?(e.key==='ArrowUp'?cards.length-1:0):(lfIndex+(e.key==='ArrowDown'?1:-1)+cards.length)%cards.length
+    cards.forEach((c,i)=>c.classList.toggle('lfSelected',i===lfIndex))
+    cards[lfIndex].scrollIntoView({block:'nearest'})
+  }else if(e.key==='Enter'||(e.ctrlKey&&e.key.toLowerCase()==='d')){
+    e.preventDefault()
+    if(state.query!==e.target.value){state.query=e.target.value;state.activeSub='';renderGrid()}
+    const card=$('cmdGrid').querySelectorAll('article[data-id]')[Math.max(0,lfIndex)]
+    if(!card)return
+    if(e.key==='Enter')openRunModal(getItemById(card.dataset.id))
+    else card.querySelector('[data-act="fav"]')?.click()
+  }
+}
+document.addEventListener('keydown',lfShortcuts)
+$('recentBar').addEventListener('click',async e=>{
+ const b=e.target.closest('[data-forget]')
+ if(!b)return
+ try{
+   const r=await callTool('cmd_clear_recent',{cmd_id:b.dataset.forget})
+   state.recent=r.recent
+   if(typeof usage!=='undefined')usage.delete(b.dataset.forget)
+   renderRecentBar();renderGrid()
+ }catch(err){showToast(err.message,'err')}
+})
+
+
 const menu=[
 ['审','合同审查','风险分级 · 修订措辞 · 谈判底线','审查立场',['按材料判断','甲方','乙方'],v=>'请审查当前对话中的合同。我方立场：'+v+'。如材料或立场不明确，请先向我确认。\n先概括核心风险，再按风险等级列出条款位置、原文摘录、风险、可替换措辞和谈判底线。检查遗漏的保护条款，核实引用的法条。'],
 ['查','法律检索','法条核验 · 类案对比 · 来源追溯','检索范围',['法条与效力','类案对比','综合检索'],v=>'请围绕当前对话的法律争点开展'+v+'。如争点、地域或适用日期不明确，先向我确认。\n优先用官方公开来源，标明出处、链接、核验日期及未核实项。涉及案例时核对法院、案号和可比性。收费或消耗积分的查询先征得我同意。'],
@@ -2878,7 +3049,7 @@ function renderFast(){
 }
 function setupPins(){
   const dialog=$('lfPins')
-  const slots=[...dialog.querySelectorAll('select')]
+  const slots=[...dialog.querySelectorAll('select:not([id])')]
   $('lfConfigure').onclick=()=>{
     const items=getAllItems().filter(x=>!x.exclusive)
     slots.forEach((slot,i)=>{
@@ -2886,15 +3057,20 @@ function setupPins(){
       for(const item of items) slot.add(new Option(item.title,item.id))
       slot.value=items.some(x=>x.id===pins[i])?pins[i]:''
     })
+    $('lfStart').value=lfPrefs.start||'all'
+    $('lfDensity').value=lfPrefs.density||'auto'
+    $('lfRecent').checked=lfPrefs.recent!==false
+    lfArrange()
     dialog.showModal()
   }
   $('lfReset').onclick=()=>slots.forEach(slot=>slot.value='')
   dialog.querySelector('form').onsubmit=e=>{
     if(e.submitter?.value!=='save')return
     pins=slots.map(slot=>slot.value)
-    renderFast()
-    try{localStorage.setItem(pinKey,JSON.stringify(pins))}
-    catch{showToast('宿主限制存储，本次打开期间有效','ok')}
+    const density=$('lfDensity').value
+    state.compactMode=density==='auto'?null:density==='compact'
+    lfSave({pins,density,start:$('lfStart').value,recent:$('lfRecent').checked})
+    renderRecentBar();renderGrid()
   }
 }
 
@@ -2903,11 +3079,12 @@ bindEvents()
 const theme=matchMedia('(prefers-color-scheme:dark)')
 theme.onchange=()=>document.documentElement.dataset.theme=theme.matches?'dark':'light';theme.onchange()
 try{
- const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.4.0'},appCapabilities:{},protocolVersion:'2026-01-26'})
+ const r=await call('ui/initialize',{appInfo:{name:'cn-quick-tray',version:'0.5.0-beta.1'},appCapabilities:{},protocolVersion:'2026-01-26'})
  state.hostCaps=r.hostCapabilities||{}
  post({method:'ui/notifications/initialized',params:{}})
  updateSurfaceIndicator()
  hydrate(await callTool('cmd_load_state'),true)
+ void lfLoad()
  document.addEventListener('visibilitychange',async()=>{
  if(!document.hidden&&!document.querySelector('.modal-backdrop.open'))try{hydrate(await callTool('cmd_load_state'),true)}catch{showToast('请手动刷新','err')}
  })

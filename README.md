@@ -1,6 +1,10 @@
 ![LexForge · 法律工作台](docs/cover.png)
 
-**[下载 v0.4.0 预览版](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0)**　·　[安装指南](#安装)　·　[54 个法律模板](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
+法律工作台支持常用排序、显示密度、最近记录管理和原位填参。搜索框用 ↑ ↓ 选择，Enter 预览，Ctrl+D 收藏或取消，Esc 清空搜索。
+
+Windows 测试版，请先退出宿主并备份。安装下方依赖后双击 Setup.cmd，默认只检查。命令行使用 ./install.ps1 Codex -Check 检查，换成 -Upgrade 升级受管副本。可替换为 Antigravity。失败时尝试恢复，旧环境和暂存目录保留在本机。界面偏好按宿主分别存于 ~/.zh-assist/settings，备份和日志请勿分享。部分配图沿用旧版，真实宿主待验收。
+
+**v0.5.0-beta.1**　·　[安装指南](#安装)　·　[54 个法律模板](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
 
 > **只读 MCP 实测通过**　WorkBuddy 5.13.1 内置引擎 · DeepSeek Harness 0.3.0-rc.4 headless
 >
@@ -30,16 +34,15 @@
 
 ## 安装
 
-从[发布页](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0) 下载 **LexForge-sidebar-0.4.0.zip**，解压后在项目根目录打开 PowerShell 7。先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，运行 `uv python install 3.12`。按使用的宿主选择一行执行。
+解压本测试包后在项目根目录打开 PowerShell 7。先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，运行 `uv python install 3.12`。按使用的宿主选择一行执行。
 
 | 宿主 | 安装命令 | 需要的功能 |
 |---|---|---|
 | Codex | `./install.ps1 Codex` | 支持 MCP Apps 和 `codex plugin` 的 CLI |
 | Antigravity | `./install.ps1 Antigravity` | 支持本地插件 |
 
-安装后重启宿主，在插件列表检查是否启用。已有旧版请先备份，用旧安装包的卸载脚本停用，避免覆盖已有目录。
+安装后重启宿主，在插件列表检查是否启用。
 
-如需自动修改 Antigravity 会话标题，可单独运行 `./install.ps1 Titles`。它会读取本地对话，标题可能透露主题。敏感事项建议跳过，卸载不会恢复旧标题。
 
 ## 界面预览
 
@@ -59,11 +62,13 @@
 
 窄栏保留双行指令、常用、我的、技能和分类。搜索时收起快捷入口和最近使用。点击指令标题或最近记录先预览，填参后可复制，发送和挂载取决于宿主能力。Codex 另有「仅参考」入口。
 
-在底部打开「快捷设置」，为左、中、右三个位置分别选择指令或恢复默认。默认入口按当前会话生成审查、检索或起草指令。浏览器本地存储只记录所选指令 ID，受限宿主可能仅在本次打开时有效。
+在底部打开「工作台设置」，为左、中、右三个位置分别选择指令或恢复默认。默认入口按当前会话生成审查、检索或起草指令。首次载入尝试迁移当前宿主可读取的旧入口 ID。偏好服务不可用时会显示提示，本次修改仅在当前面板生效。
 
-| 快速审查 | 快捷设置 |
+| 快速审查 | 工作台设置 |
 |:--:|:--:|
-| ![快速审查](docs/quick.png) | ![快捷设置](docs/pins.png) |
+| ![快速审查](docs/quick.png) | ![工作台设置](docs/pins.png) |
+
+![原位填参](docs/inline.png)
 
 </details>
 
@@ -102,7 +107,7 @@
 
 ## 卸载与更新
 
-退出宿主，运行 `./uninstall.ps1 Codex` 或将参数替换为对应的安装目标。安装脚本创建的目录将转入 `~/.zh-assist/backups`，环境和用户数据保留在本机。更新时卸载旧版再安装新版。备份可能含私密信息，切勿分享。
+退出宿主，运行 `./uninstall.ps1 Codex` 或将参数替换为对应的安装目标。安装脚本创建的目录将转入 `~/.zh-assist/backups`，环境和用户数据保留在本机。更新时使用 -Upgrade。备份可能含私密信息，切勿分享。
 
 ## 开发
 
