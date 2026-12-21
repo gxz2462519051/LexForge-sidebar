@@ -1,0 +1,9 @@
+[project]
+name = "quick-commands-server"
+version = "1.0.0"
+description = "Antigravity 快捷指令台（MCP App）后端服务"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.23.0",
+    "httpx>=0.28.0",
+]
