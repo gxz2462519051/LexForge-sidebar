@@ -2,6 +2,10 @@
 
 **[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0)**　·　[Install](#install)　·　[54 Chinese templates](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
+> **Read-only MCP tested** · WorkBuddy 5.13.1 (bundled CLI 2.185.0) and DeepSeek Harness 0.3.0-rc.4 (headless)
+>
+> Both runtimes returned 54 template entries, one complete sample template and 26 catalog entries on Windows using a local model stub. Desktop UI and live models were not tested. [Separate example and setup](examples/readonly-mcp/) · Not included in the v0.4.0 GUI release.
+
 ## Try a contract review
 
 A sample clause gives the buyer ten days to inspect equipment but says nothing about acceptance criteria. Open **合同深度审查**, choose **乙方** (the buyer in this example) and **买卖合同**. Enter the fictional clause and ask for risk levels and replacement wording. Review the prompt before copying it or sending it through a supported host.

@@ -2,6 +2,10 @@
 
 **[下载 v0.4.0 预览版](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0)**　·　[安装指南](#安装)　·　[54 个法律模板](docs/catalog.md)　·　[界面预览](#界面预览)　·　[English](README_EN.md)
 
+> **只读 MCP 实测通过**　WorkBuddy 5.13.1 内置引擎 · DeepSeek Harness 0.3.0-rc.4 headless
+>
+> 两端均已核对 54 条模板索引、1 份合同模板全文和 26 条工具目录。测试使用本机模拟模型，未验证桌面界面或真实模型。[查看独立接入示例与测试记录](examples/readonly-mcp/)，v0.4.0 图形版安装包不含此组件。
+
 ## 从一条验收条款开始
 
 > 设备交付后，买方应在十日内验收。
