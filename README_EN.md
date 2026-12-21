@@ -1,38 +1,83 @@
-# LexForge · Legal Workbench
+![LexForge · Legal Workbench](docs/cover-en.png)
 
-Choose from 54 editable prompts across nine practice areas. Contract review supports role, risk and output options. The prompts request sources and distinguish assumptions from evidence. They cannot independently verify citations or calculate legal deadlines. Recent activity can be cleared locally.
+**[Download v0.4.0 preview](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0)**　·　[Install](#install)　·　[54 Chinese templates](docs/catalog.md)　·　[Gallery](#gallery)　·　[简体中文](README.md)
 
-The interface checks common sensitive text patterns by default. It cannot inspect attachments, enforce host policies or replace professional review. Use redacted examples only.
+## Try a contract review
 
-Use the three configurable shortcuts for contract review, research and drafting. Selecting a recent item opens a preview. Sending and attaching depend on host support. Shortcut IDs use local browser storage where available.
+A sample clause gives the buyer ten days to inspect equipment but says nothing about acceptance criteria. Open **合同深度审查**, choose **乙方** (the buyer in this example) and **买卖合同**. Enter the fictional clause and ask for risk levels and replacement wording. Review the prompt before copying it or sending it through a supported host.
+
+![Contract review options](docs/contract.png)
+
+The [Chinese template library](docs/catalog.md) covers nine practice areas, including evidence organization, drafting and source verification. Templates structure the request. Check legal authority, calculations and deadlines independently.
+
+## Install
+
+Download the [Windows preview](https://github.com/gxz2462519051/LexForge-sidebar/releases/tag/v0.4.0), extract it and open PowerShell 7 in the project directory. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uv python install 3.12`. Choose one target below, then restart the host. Codex requires MCP Apps and a CLI with plugin support.
+
+| Host | Command |
+|---|---|
+| Codex | `./install.ps1 Codex` |
+| Antigravity | `./install.ps1 Antigravity` |
+
+Back up before upgrading. Run `./uninstall.ps1` with the same target using the previous package. User data is retained locally. Never share backups.
+
+## Gallery
+
+Screenshots use simulated hosts and public or fictional examples.
+
+<details>
+<summary>Compare host layouts</summary>
 
 | Codex | Antigravity |
 |:--:|:--:|
 | ![Codex](docs/codex.png) | ![Antigravity](docs/antigravity.png) |
 
-| Contract review | Shortcut settings |
+</details>
+
+<details>
+<summary>Configure the shortcuts</summary>
+
+Select three shortcuts in 快捷设置. Storage of shortcut IDs depends on the host.
+
+| Quick review | Settings |
 |:--:|:--:|
-| ![Review](docs/quick.png) | ![Settings](docs/pins.png) |
+| ![Quick review](docs/quick.png) | ![Settings](docs/pins.png) |
 
-![LexForge Overview](docs/preview.png)
+</details>
 
-*Both interfaces in simulated hosts with public catalog entries or fictional examples. Click an image to enlarge.*
+<details>
+<summary>Check citations</summary>
 
-| **Set review options** | **Verification templates** |
-|:--|:--|
-| ![Set review options](docs/contract.png) | ![Verification templates](docs/verify.png) |
+The local worksheet groups citations by line. Verification is manual. Closing clears the worksheet.
 
-| **Create a reusable template** | **Check sensitive text** |
-|:--|:--|
-| ![Create a reusable template](docs/custom.png) | ![Check sensitive text](docs/privacy.png) |
+| Worksheet | Verification |
+|:--:|:--:|
+| ![Worksheet](docs/feature.png) | ![Verification](docs/verify.png) |
 
-Find and customize Chinese prompts in Codex or Antigravity. Both hosts share local templates. Optional Antigravity title rewriting reads local transcripts and can reveal topics in the sidebar.
+</details>
 
-Windows preview. Install uv and PowerShell 7. For Codex, install a CLI with plugin support. Run `uv python install 3.12`, then `./install.ps1 Codex` or `./install.ps1 Antigravity` from the repository root. Restart the host. Use ./install.ps1 Titles for the optional title hook.
+<details>
+<summary>Edit prompts and check before sending</summary>
 
-Run `./uninstall.ps1` with the same target to disable and archive the installation. Local user data is retained. Never share configuration files or backups. See [README](README.md) for dependency credits. MIT applies to original code.
+| Create a prompt | Privacy check |
+|:--:|:--:|
+| ![Create a prompt](docs/custom.png) | ![Privacy check](docs/privacy.png) |
 
+</details>
 
-The local citation worksheet groups common Chinese article references and case numbers by line. Verification is manual. Closing clears the worksheet.
+<details>
+<summary>Desktop view</summary>
 
-![New feature](docs/feature.png)
+![LexForge](docs/preview.png)
+
+</details>
+
+## Privacy and limitations
+
+The optional Antigravity title hook (`./install.ps1 Titles`) reads conversations and may expose topics. Both hosts share local templates. Use redacted examples. Pattern checks can miss sensitive information and do not cover attachments or later host actions. See [security](SECURITY.md) and [dependencies](README.md#第三方组件).
+
+[MIT](LICENSE) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+
+---
+
+Companion project　[LexForge · Legal Plugin Market](https://github.com/gxz2462519051/LexForge-market)　Find legal skills and MCP servers.
